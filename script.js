@@ -12,13 +12,13 @@
 const ALUMNI_NAMES = [
   "Wildan Fahmi Hasibuan", "Syahrial Akbar Panggabean", "Kiki Aryani", "Sri Muliani", "Zaki Mubarak",
   "Muhammaf Fachri Afdilla Tanjung", "Ridho Fauzan", "Anitia Wulandari Pasaribu", "Rizky Junita", "Indah Safitri",
-  "Yusradit", "Rendra Hadi Simanjuntak", "Reza Gustiawan Tanjung", "Haikal Panggabean", "Surya Ganda",
+  "Yusradit", "Rendra Hadi Simanjuntak", "Ahmad Reza Gustiawan", "Haikal Panggabean", "Surya Ganda",
   "Aulya Rahman", "Fathurrahman An Naufal", "Chairul Arif Pasaribu", "Nurhidayat Lubis", "Feriza Hidayat",
   "Rizky Ramaidil Panggabean", "Ilham Dongoran", "Ilham Syah Pasaribu", "Rahmat Mangiring Rizky Hutagalung", "Yusran Nazra Rangkuti",
   "Satria Darmawan", "Azis Azara", "Ari Suryadi Simorangkir", "Janwar Saleh Pasaribu", "Aldiansyah Tambunan",
   "Nabil Adillah Supardy", "Siti Adzkia Khairunnisa", "Hasanah Artaty", "Bella Tri Ananda", "Rezky Revalisa",
   "Kartika", "Rahmadhani Meuraxa", "Fathurrahma Syahraini", "Nur Hafiza Maharaja", "Gita Febiana Al Faiza Rambe",
-  "Fazriah Aulia"
+  "Fazriah Aulia", "Sri Putri Aditya"
 ];
 
 /* ---------------------------------------------
@@ -35,7 +35,7 @@ const ALUMNI_CITIES = [
   { name: "Pandan",     count: 3  },
   { name: "Bandung",    count: 1  },
   { name: "Yogyakarta", count: 1  },
-  { name: "Sibolga",    count: 2  },
+  { name: "Sibolga",    count: 3  },
   { name: "Lumut",      count: 3  },
   { name: "Aceh",       count: 3  },
   { name: "Bukittinggi", count: 1 },
