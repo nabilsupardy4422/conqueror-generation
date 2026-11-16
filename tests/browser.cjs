@@ -3,12 +3,10 @@ const {spawn} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const vm = require('node:vm');
-const source = fs.readFileSync(path.join(root,'script.js'),'utf8');
-const data = vm.runInNewContext(source.split("document.addEventListener('DOMContentLoaded'")[0] + ';({names:ALUMNI_NAMES,cities:ALUMNI_CITIES})');
+const { ALUMNI_NAMES: names, ALUMNI_CITIES: cities } = require('../src/data/alumni.ts');
+const data = { names, cities };
 assert.equal(data.names.length,42);
 assert.equal(data.cities.length,15);
 assert.equal(data.cities.reduce((sum,c)=>sum+c.count,0),42);
@@ -16,14 +14,14 @@ const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.deepEqual([...html.matchAll(/class="name-item__name">([^<]+)</g)].map(m=>m[1]),Array.from(data.names));
 console.log('PASS source data and HTML fallback: 42 names, 15 locations, total 42');
 const delay = ms => new Promise(r => setTimeout(r, ms));
-const server = http.createServer((req,res) => {
-  const file = path.join(root, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
-  if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
-  try { res.setHeader('Content-Type', ({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpeg':'image/jpeg'})[path.extname(file)] || 'text/plain'); res.end(fs.readFileSync(file)); }
-  catch { res.writeHead(404).end(); }
-});
+let server;
+const production = process.argv.includes('--production');
 (async () => {
-  await new Promise(r => server.listen(0,'127.0.0.1',r));
+  const vite = await import('vite');
+  server = production
+    ? await vite.preview({preview:{host:'127.0.0.1',port:0,open:false}})
+    : await vite.createServer({server:{host:'127.0.0.1',port:0,open:false}});
+  if (!production) await server.listen();
   const profile = fs.mkdtempSync(path.join(os.tmpdir(),'conqueror-qa-'));
   const chrome = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run','--disable-background-networking','about:blank'],{windowsHide:true,stdio:'ignore'});
   let ws;
@@ -41,8 +39,9 @@ const server = http.createServer((req,res) => {
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
     // External services are outside this local regression test.
     await send('Network.setBlockedURLs',{urls:['*fonts.googleapis.com*','*fonts.gstatic.com*','*google.com/maps*']});
-    const url=`http://127.0.0.1:${server.address().port}/`;
-    for(const width of [320,390,1440]) {
+    const url=server.resolvedUrls.local[0];
+    console.log(production ? 'Testing production build' : 'Testing Vite dev server');
+    for(const width of [320,390,768,1440]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
       await send('Page.navigate',{url}); await delay(4200);
       const state=await evaluate(`({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,names:document.querySelectorAll('#namesGrid .name-item').length,cities:document.querySelectorAll('#sebaranLegend .sebaran-pill').length,years:[...document.querySelectorAll('[data-format="year"]')].map(e=>e.textContent),count:[...document.querySelectorAll('[data-alumni-count]')].map(e=>e.textContent),loader:document.querySelector('#loader').classList.contains('is-hidden'),overflow:document.body.style.overflow,hero:[...document.querySelectorAll('.hero__title-line')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return [b.left,b.right]})})`);
@@ -51,19 +50,34 @@ const server = http.createServer((req,res) => {
       assert(await evaluate(`!document.querySelector('.faq__answer').hidden && document.querySelector('.faq__question').getAttribute('aria-expanded')==='true'`));
       await evaluate(`document.querySelectorAll('.faq__question')[1].click()`);
       assert(await evaluate(`document.querySelector('.faq__answer').hidden && !document.querySelectorAll('.faq__answer')[1].hidden`));
+      await evaluate(`document.querySelectorAll('.faq__question')[1].focus()`);
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert(await evaluate(`document.querySelectorAll('.faq__answer')[1].hidden`));
       await evaluate(`document.querySelector('#voiceNext').click()`);
       assert(await evaluate(`document.querySelector('#voicesTrack').style.transform.includes('100%')`));
+      await evaluate(`document.querySelector('#voicePrev').click()`);
+      assert(await evaluate(`document.querySelector('#voicesTrack').style.transform==='translateX(0%)'`));
       if(width<861){
         await evaluate(`document.querySelector('#navBurger').click()`);
         assert(await evaluate(`!document.querySelector('#mobileMenu').inert && document.activeElement.closest('#mobileMenu')!==null`));
+        await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8});
+        assert(await evaluate(`document.activeElement.id==='navBurger'`));
         await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});
         assert(await evaluate(`document.querySelector('#mobileMenu').inert && document.activeElement.id==='navBurger' && document.body.style.overflow===''`));
         await evaluate(`document.querySelector('#navBurger').click(); document.querySelector('#mobileMenu a').click()`);
         assert(await evaluate(`document.querySelector('#mobileMenu').inert && document.body.style.overflow===''`));
       }
+      await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(1200);
+      assert(await evaluate(`document.querySelectorAll('#gallery img').length===6 && [...document.querySelectorAll('#gallery img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.length>0)`));
+      assert(await evaluate(`parseFloat(document.querySelector('#timelineFill').style.height)>0 && parseFloat(document.querySelector('#scrollProgress').style.width)>0 && document.querySelector('#backToTop').classList.contains('is-visible')`));
+      assert(await evaluate(`document.querySelector('#year').textContent===String(new Date().getFullYear()) && document.querySelectorAll('#sebaranNodes .sebaran-node__city').length===15`));
+      await evaluate(`document.querySelector('#backToTop').click()`);
+      for(let attempt=0; attempt<30 && !(await evaluate(`scrollY<5`)); attempt++) await delay(100);
+      assert(await evaluate(`scrollY<5`), 'back-to-top scrollY='+await evaluate('scrollY'));
       await evaluate(`scrollTo({top:0,behavior:'instant'})`); await delay(500);
       fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
-      const shot=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(root,`test-results/${width}.png`),Buffer.from(shot.data,'base64'));
+      const shot=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(root,`test-results/stage2-${production?'build':'dev'}-${width}.png`),Buffer.from(shot.data,'base64'));
       console.log(`PASS ${width}px: layout, counters, FAQ, slider, menu`);
     }
     await send('Emulation.setScriptExecutionDisabled',{value:true});
@@ -89,5 +103,5 @@ const server = http.createServer((req,res) => {
     assert(await evaluate(`getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && !document.querySelector('#voicesTrack').style.transform && document.querySelector('[data-count="42"]').textContent==='42'`));
     console.log('PASS reduced motion: reveal, counters, autoplay');
     assert.deepEqual(errors,[]); console.log('PASS no JavaScript exceptions');
-  } finally { ws?.close(); chrome.kill(); server.close(); }
-})().catch(e=>{console.error(e);process.exitCode=1;server.close();});
+  } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
+})().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});
