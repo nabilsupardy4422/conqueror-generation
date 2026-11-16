@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* ---------------------------------------------
-   DAFTAR NAMA 43 ALUMNI — DINDING NAMA
+   DAFTAR NAMA 42 ALUMNI — DINDING NAMA
    Ganti isi array di bawah ini dengan nama asli.
    Urutan penulisan = urutan tampil di website.
    Boleh alfabetis atau bebas, terserah kalian.
@@ -26,7 +26,7 @@ const ALUMNI_NAMES = [
    Ganti isi array di bawah ini dengan data asli:
    name  = nama kota/daerah
    count = jumlah alumni di kota itu
-   (Total seluruh "count" idealnya = 43)
+   (Total seluruh "count" idealnya = ALUMNI_NAMES.length)
 --------------------------------------------- */
 const ALUMNI_CITIES = [
   { name: "Medan",      count: 12 },
@@ -51,20 +51,24 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------------------------------------------
      1. LOADING SCREEN
   --------------------------------------------- */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const loader = document.getElementById('loader');
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      loader.classList.add('is-hidden');
-      document.body.style.overflow = '';
-    }, 1400);
+  // The decorative loader never locks scrolling and is hidden without JS.
+  function dismissLoader() { loader?.classList.add('is-hidden'); }
+  const loaderTimeout = setTimeout(dismissLoader, 3200);
+  window.addEventListener('error', dismissLoader);
+  window.addEventListener('unhandledrejection', dismissLoader);
+  if (loader && !reducedMotion.matches) loader.classList.remove('is-hidden');
+  function finishLoading() {
+    setTimeout(() => { dismissLoader(); clearTimeout(loaderTimeout); }, 1400);
+  }
+  if (document.readyState === 'complete') finishLoading();
+  else window.addEventListener('load', finishLoading, { once: true });
+
+  document.querySelectorAll('[data-alumni-count]').forEach(el => {
+    el.textContent = ALUMNI_NAMES.length;
+    if (el.hasAttribute('data-count')) el.dataset.count = ALUMNI_NAMES.length;
   });
-  // Fallback in case 'load' already fired / is slow
-  setTimeout(() => {
-    if (loader && !loader.classList.contains('is-hidden')) {
-      loader.classList.add('is-hidden');
-    }
-  }, 3200);
-  document.body.style.overflow = 'hidden';
 
 
   /* ---------------------------------------------
@@ -93,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Subtle parallax drift for the atmospheric crest watermarks
   const parallaxEls = document.querySelectorAll('.names-wall__crest, .farewell__crest');
   function updateParallax() {
+    if (reducedMotion.matches) return;
     parallaxEls.forEach(el => {
       const rect = el.parentElement.getBoundingClientRect();
       const viewportCenter = window.innerHeight / 2;
@@ -120,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateParallax();
 
   backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
 
 
@@ -131,19 +136,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobileMenu');
 
   function closeMobileMenu() {
+    mobileMenu.inert = true;
+    burger.setAttribute('aria-label', 'Buka menu');
+    burger.focus({ preventScroll: true });
     mobileMenu.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
   function openMobileMenu() {
+    mobileMenu.inert = false;
+    burger.setAttribute('aria-label', 'Tutup menu');
     mobileMenu.classList.add('is-open');
     burger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    mobileMenu.querySelector('a').focus({ preventScroll: true });
   }
 
   burger.addEventListener('click', () => {
     const isOpen = mobileMenu.classList.contains('is-open');
     isOpen ? closeMobileMenu() : openMobileMenu();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!mobileMenu.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeMobileMenu(); }
+    if (e.key === 'Tab') {
+      const links = [...mobileMenu.querySelectorAll('a')];
+      const order = [burger, ...links];
+      const index = order.indexOf(document.activeElement);
+      e.preventDefault();
+      order[(index + (e.shiftKey ? -1 : 1) + order.length) % order.length].focus();
+    }
+  });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', e => {
+    if (e.matches && mobileMenu.classList.contains('is-open')) {
+      closeMobileMenu();
+      document.querySelector('.nav__brand').focus();
+    }
   });
 
   document.querySelectorAll('.mobile-menu__links a').forEach(link => {
@@ -158,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cursorRing = document.getElementById('cursorRing');
   const isFinePointer = window.matchMedia('(pointer:fine)').matches;
 
-  if (isFinePointer && cursorDot && cursorRing) {
+  if (!reducedMotion.matches && isFinePointer && cursorDot && cursorRing) {
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
     let cursorActive = false;
@@ -208,19 +237,22 @@ document.addEventListener('DOMContentLoaded', () => {
      6. SCROLL REVEAL (IntersectionObserver)
   --------------------------------------------- */
   const revealEls = document.querySelectorAll('.reveal-up');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-  revealEls.forEach(el => revealObserver.observe(el));
+  // Animate only on entry: content stays visible if JS or observers fail.
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+  }
 
 
   /* ---------------------------------------------
-     7. RENDER DINDING NAMA (43 ALUMNI)
+     7. RENDER DINDING NAMA (42 ALUMNI)
   --------------------------------------------- */
   const namesGrid = document.getElementById('namesGrid');
   if (namesGrid) {
@@ -234,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
       fragment.appendChild(item);
     });
-    namesGrid.appendChild(fragment);
+    namesGrid.replaceChildren(fragment);
   }
 
 
@@ -308,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pill.innerHTML = `<strong>${city.name}</strong><span>${city.count}</span>`;
       fragment.appendChild(pill);
     });
-    sebaranLegend.appendChild(fragment);
+    sebaranLegend.replaceChildren(fragment);
   }
 
 
@@ -318,6 +350,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const counters = document.querySelectorAll('[data-count]');
   function animateCounter(el) {
     const target = parseInt(el.getAttribute('data-count'), 10);
+    if (el.dataset.format === 'year' || reducedMotion.matches) {
+      el.textContent = String(target);
+      return;
+    }
     const duration = 1600;
     const start = performance.now();
 
@@ -335,6 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(tick);
   }
 
+  if ('IntersectionObserver' in window) {
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -344,6 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.6 });
   counters.forEach(el => counterObserver.observe(el));
+  }
 
 
   /* ---------------------------------------------
@@ -371,6 +409,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const question = item.querySelector('.faq__question');
     const answer = item.querySelector('.faq__answer');
 
+    question.setAttribute('aria-expanded', 'false');
+    answer.hidden = true;
     question.addEventListener('click', () => {
       const isOpen = question.getAttribute('aria-expanded') === 'true';
 
@@ -379,12 +419,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const q = other.querySelector('.faq__question');
         const a = other.querySelector('.faq__answer');
         q.setAttribute('aria-expanded', 'false');
-        a.style.maxHeight = null;
+        a.hidden = true;
       });
 
       if (!isOpen) {
         question.setAttribute('aria-expanded', 'true');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.hidden = false;
       }
     });
   });
@@ -407,13 +447,21 @@ document.addEventListener('DOMContentLoaded', () => {
   voicePrev.addEventListener('click', () => goToVoice(voiceIndex - 1));
   voiceNext.addEventListener('click', () => goToVoice(voiceIndex + 1));
 
-  // Autoplay with pause on hover
-  let voiceAutoplay = setInterval(() => goToVoice(voiceIndex + 1), 6000);
+  // Pause while users interact, while hidden, or when motion is reduced.
+  let voiceAutoplay;
   const voicesSlider = document.querySelector('.voices__slider');
-  voicesSlider.addEventListener('mouseenter', () => clearInterval(voiceAutoplay));
-  voicesSlider.addEventListener('mouseleave', () => {
-    voiceAutoplay = setInterval(() => goToVoice(voiceIndex + 1), 6000);
-  });
+  function updateAutoplay() {
+    clearInterval(voiceAutoplay);
+    if (!reducedMotion.matches && !document.hidden &&
+        !voicesSlider.matches(':hover') && !voicesSlider.contains(document.activeElement)) {
+      voiceAutoplay = setInterval(() => goToVoice(voiceIndex + 1), 6000);
+    }
+  }
+  ['mouseenter', 'mouseleave', 'focusin'].forEach(event => voicesSlider.addEventListener(event, updateAutoplay));
+  voicesSlider.addEventListener('focusout', () => setTimeout(updateAutoplay, 0));
+  document.addEventListener('visibilitychange', updateAutoplay);
+  reducedMotion.addEventListener('change', updateAutoplay);
+  updateAutoplay();
 
 
   /* ---------------------------------------------
@@ -426,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.querySelector(targetId);
         if (target) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
         }
       }
     });
@@ -439,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('main > section[id]');
   const navLinks = document.querySelectorAll('[data-nav]');
 
+  if ('IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const id = entry.target.getAttribute('id');
@@ -452,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '-45% 0px -45% 0px' });
 
   sections.forEach(section => navObserver.observe(section));
+  }
 
 
   /* ---------------------------------------------
@@ -466,10 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
   --------------------------------------------- */
   window.addEventListener('resize', () => {
     updateTimelineFill();
-    document.querySelectorAll('.faq__question[aria-expanded="true"]').forEach(q => {
-      const answer = q.parentElement.querySelector('.faq__answer');
-      answer.style.maxHeight = answer.scrollHeight + 'px';
-    });
+
   });
 
   updateTimelineFill();

@@ -21,7 +21,7 @@
 <body>
 
 <!-- ============ LOADING SCREEN ============ -->
-<div class="loader" id="loader" aria-hidden="true">
+<div class="loader is-hidden" id="loader" aria-hidden="true">
   <span class="loader__glow"></span>
   <div class="loader__ring">
     <span class="loader__ring-line"></span>
@@ -51,25 +51,25 @@
     <nav class="nav__links" id="navLinks">
       <a href="#about" data-nav>Tentang</a>
       <a href="#timeline" data-nav>Perjalanan</a>
-      <a href="#names" data-nav>42 Alumni</a>
+      <a href="#names" data-nav><span data-alumni-count>42</span> Alumni</a>
       <a href="#gallery" data-nav>Dokumentasi</a>
       <a href="#faq" data-nav>FAQ</a>
       <a href="#contact" class="nav__cta" data-nav>Kontak</a>
     </nav>
 
-    <button class="nav__burger" id="navBurger" aria-label="Buka menu" aria-expanded="false">
+    <button class="nav__burger" id="navBurger" aria-controls="mobileMenu" aria-label="Buka menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
 <!-- Mobile menu overlay -->
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" inert>
   <nav class="mobile-menu__links">
     <a href="#about" data-nav>Tentang</a>
     <a href="#philosophy" data-nav>Filosofi</a>
     <a href="#timeline" data-nav>Perjalanan</a>
-    <a href="#names" data-nav>41 Alumni</a>
+    <a href="#names" data-nav><span data-alumni-count>42</span> Alumni</a>
     <a href="#sebaran" data-nav>Sebaran Alumni</a>
     <a href="#gallery" data-nav>Dokumentasi</a>
     <a href="#memories" data-nav>Kenangan</a>
@@ -123,11 +123,11 @@
     </div>
 
     <div class="hero__meta reveal-up" style="--d:6">
-      <div class="hero__meta-item"><span class="hero__meta-num" data-count="2023">0</span><span class="hero__meta-label">Tahun Wisuda</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-num" data-count="2023" data-format="year">2023</span><span class="hero__meta-label">Tahun Wisuda</span></div>
       <div class="hero__meta-divider"></div>
-      <div class="hero__meta-item"><span class="hero__meta-num" data-count="42">0</span><span class="hero__meta-label">Alumni</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-num" data-count="42" data-alumni-count>42</span><span class="hero__meta-label">Alumni</span></div>
       <div class="hero__meta-divider"></div>
-      <div class="hero__meta-item"><span class="hero__meta-num" data-count="5">0</span><span class="hero__meta-label">Generasi ke&#8209;</span></div>
+      <div class="hero__meta-item"><span class="hero__meta-num" data-count="5">5</span><span class="hero__meta-label">Generasi ke&#8209;</span></div>
     </div>
   </div>
 
@@ -317,7 +317,7 @@
     </div>
   </div>
 
-  <p class="timeline__closing reveal-up">Enam tahun. Satu perisai. Empat puluh dua saudara yang tak pernah benar-benar berpisah.</p>
+  <p class="timeline__closing reveal-up">Enam tahun. Satu perisai. <span data-alumni-count>42</span> saudara yang tak pernah benar-benar berpisah.</p>
 </section>
 
 <!-- ============ DINDING NAMA ============ -->
@@ -328,7 +328,7 @@
 
   <div class="names-wall__head">
     <p class="eyebrow reveal-up">05 &mdash; DINDING NAMA</p>
-    <h2 class="section-title reveal-up">42 nama yang <span class="text-gold">menaklukkan bersama</span></h2>
+    <h2 class="section-title reveal-up"><span data-alumni-count>42</span> nama yang <span class="text-gold">menaklukkan bersama</span></h2>
     <p class="names-wall__intro reveal-up">
       Bukan sekadar daftar hadir. Ini adalah jejak abadi dari mereka yang
       menempuh enam tahun yang sama, di bawah lambang yang sama.
@@ -336,7 +336,49 @@
   </div>
 
   <div class="names-wall__grid" id="namesGrid">
-    <!-- Diisi otomatis oleh script.js dari daftar ALUMNI_NAMES -->
+    <!-- Static fallback; kept in sync with ALUMNI_NAMES. -->
+    <div class="name-item"><span class="name-item__index">01</span><span class="name-item__name">Wildan Fahmi Hasibuan</span></div>
+    <div class="name-item"><span class="name-item__index">02</span><span class="name-item__name">Syahrial Akbar Panggabean</span></div>
+    <div class="name-item"><span class="name-item__index">03</span><span class="name-item__name">Kiki Aryani</span></div>
+    <div class="name-item"><span class="name-item__index">04</span><span class="name-item__name">Sri Muliani</span></div>
+    <div class="name-item"><span class="name-item__index">05</span><span class="name-item__name">Zaki Mubarak</span></div>
+    <div class="name-item"><span class="name-item__index">06</span><span class="name-item__name">Muhammaf Fachri Afdilla Tanjung</span></div>
+    <div class="name-item"><span class="name-item__index">07</span><span class="name-item__name">Ridho Fauzan</span></div>
+    <div class="name-item"><span class="name-item__index">08</span><span class="name-item__name">Anitia Wulandari Pasaribu</span></div>
+    <div class="name-item"><span class="name-item__index">09</span><span class="name-item__name">Rizky Junita</span></div>
+    <div class="name-item"><span class="name-item__index">10</span><span class="name-item__name">Indah Safitri</span></div>
+    <div class="name-item"><span class="name-item__index">11</span><span class="name-item__name">Yusradit</span></div>
+    <div class="name-item"><span class="name-item__index">12</span><span class="name-item__name">Rendra Hadi Simanjuntak</span></div>
+    <div class="name-item"><span class="name-item__index">13</span><span class="name-item__name">Ahmad Reza Gustiawan</span></div>
+    <div class="name-item"><span class="name-item__index">14</span><span class="name-item__name">Haikal Panggabean</span></div>
+    <div class="name-item"><span class="name-item__index">15</span><span class="name-item__name">Surya Ganda</span></div>
+    <div class="name-item"><span class="name-item__index">16</span><span class="name-item__name">Aulya Rahman</span></div>
+    <div class="name-item"><span class="name-item__index">17</span><span class="name-item__name">Fathurrahman An Naufal</span></div>
+    <div class="name-item"><span class="name-item__index">18</span><span class="name-item__name">Chairul Arif Pasaribu</span></div>
+    <div class="name-item"><span class="name-item__index">19</span><span class="name-item__name">Nurhidayat Lubis</span></div>
+    <div class="name-item"><span class="name-item__index">20</span><span class="name-item__name">Feriza Hidayat</span></div>
+    <div class="name-item"><span class="name-item__index">21</span><span class="name-item__name">Rizky Ramaidil Panggabean</span></div>
+    <div class="name-item"><span class="name-item__index">22</span><span class="name-item__name">Ilham Dongoran</span></div>
+    <div class="name-item"><span class="name-item__index">23</span><span class="name-item__name">Ilham Syah Pasaribu</span></div>
+    <div class="name-item"><span class="name-item__index">24</span><span class="name-item__name">Rahmat Mangiring Rizky Hutagalung</span></div>
+    <div class="name-item"><span class="name-item__index">25</span><span class="name-item__name">Yusran Nazra Rangkuti</span></div>
+    <div class="name-item"><span class="name-item__index">26</span><span class="name-item__name">Satria Darmawan</span></div>
+    <div class="name-item"><span class="name-item__index">27</span><span class="name-item__name">Azis Azara</span></div>
+    <div class="name-item"><span class="name-item__index">28</span><span class="name-item__name">Ari Suryadi Simorangkir</span></div>
+    <div class="name-item"><span class="name-item__index">29</span><span class="name-item__name">Janwar Saleh Pasaribu</span></div>
+    <div class="name-item"><span class="name-item__index">30</span><span class="name-item__name">Aldiansyah Tambunan</span></div>
+    <div class="name-item"><span class="name-item__index">31</span><span class="name-item__name">Nabil Adillah Supardy</span></div>
+    <div class="name-item"><span class="name-item__index">32</span><span class="name-item__name">Siti Adzkia Khairunnisa</span></div>
+    <div class="name-item"><span class="name-item__index">33</span><span class="name-item__name">Hasanah Artaty</span></div>
+    <div class="name-item"><span class="name-item__index">34</span><span class="name-item__name">Bella Tri Ananda</span></div>
+    <div class="name-item"><span class="name-item__index">35</span><span class="name-item__name">Rezky Revalisa</span></div>
+    <div class="name-item"><span class="name-item__index">36</span><span class="name-item__name">Kartika</span></div>
+    <div class="name-item"><span class="name-item__index">37</span><span class="name-item__name">Rahmadhani Meuraxa</span></div>
+    <div class="name-item"><span class="name-item__index">38</span><span class="name-item__name">Fathurrahma Syahraini</span></div>
+    <div class="name-item"><span class="name-item__index">39</span><span class="name-item__name">Nur Hafiza Maharaja</span></div>
+    <div class="name-item"><span class="name-item__index">40</span><span class="name-item__name">Gita Febiana Al Faiza Rambe</span></div>
+    <div class="name-item"><span class="name-item__index">41</span><span class="name-item__name">Fazriah Aulia</span></div>
+    <div class="name-item"><span class="name-item__index">42</span><span class="name-item__name">Sri Putri Aditya</span></div>
   </div>
 </section>
 
@@ -346,7 +388,7 @@
     <p class="eyebrow reveal-up">06 &mdash; SEBARAN ALUMNI</p>
     <h2 class="section-title reveal-up">Satu titik asal,<br><span class="text-gold">tersebar ke banyak arah.</span></h2>
     <p class="sebaran__intro reveal-up">
-      Dari satu titik yang sama di Lumut, 42 alumni kini menempuh jalan
+      Dari satu titik yang sama di Lumut, <span data-alumni-count>42</span> alumni kini menempuh jalan
       masing-masing — kuliah, bekerja, dan mengabdi di berbagai kota.
     </p>
   </div>
@@ -369,7 +411,22 @@
   </div>
 
   <div class="sebaran__legend" id="sebaranLegend">
-    <!-- Diisi otomatis oleh script.js dari daftar ALUMNI_CITIES -->
+    <!-- Static fallback; kept in sync with ALUMNI_CITIES. -->
+    <span class="sebaran-pill"><strong>Medan</strong><span>12</span></span>
+    <span class="sebaran-pill"><strong>Padang</strong><span>6</span></span>
+    <span class="sebaran-pill"><strong>Pekanbaru</strong><span>3</span></span>
+    <span class="sebaran-pill"><strong>Pandan</strong><span>3</span></span>
+    <span class="sebaran-pill"><strong>Bandung</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Yogyakarta</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Sibolga</strong><span>3</span></span>
+    <span class="sebaran-pill"><strong>Lumut</strong><span>3</span></span>
+    <span class="sebaran-pill"><strong>Aceh</strong><span>3</span></span>
+    <span class="sebaran-pill"><strong>Bukittinggi</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Padang Sidempuan</strong><span>2</span></span>
+    <span class="sebaran-pill"><strong>Sorkam</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Pinang Sori</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Batam</strong><span>1</span></span>
+    <span class="sebaran-pill"><strong>Kota Pinang</strong><span>1</span></span>
   </div>
 </section>
 
@@ -386,23 +443,23 @@
       <figcaption><span>Perfotoan Wisuda Santri</span><small>2023</small></figcaption>
     </figure>
     <figure class="gallery__item reveal-up" style="--hue:28;">
-      <img class="gallery__ph" src="assets/gallery/wisudawati.jpeg" alt="Kegiatan Asrama Santri" loading="lazy">
+      <img class="gallery__ph" src="assets/gallery/wisudawati.jpeg" alt="Foto bersama wisudawati dan pendamping di panggung wisuda" loading="lazy">
       <figcaption><span>Perfotoan Wisuda SantriWati</span><small>2023</small></figcaption>
     </figure>
     <figure class="gallery__item reveal-up" style="--hue:36;">
-      <img class="gallery__ph" src="assets/gallery/arenagembira.jpeg" alt="Perkemahan Santri" loading="lazy">
+      <img class="gallery__ph" src="assets/gallery/arenagembira.jpeg" alt="Foto bersama peserta di panggung Arena Gembira" loading="lazy">
       <figcaption><span>Arena Gembira</span><small>2022</small></figcaption>
     </figure>
     <figure class="gallery__item reveal-up" style="--hue:20;">
-      <img class="gallery__ph" src="assets/gallery/fotoangkatan.jpeg" alt="Pentas Seni Santri" loading="lazy">
+      <img class="gallery__ph" src="assets/gallery/fotoangkatan.jpeg" alt="Foto bersama angkatan dengan papan Conqueror Generation" loading="lazy">
       <figcaption><span>Perfotoan Angkatan</span><small>2022</small></figcaption>
     </figure>
     <figure class="gallery__item reveal-up" style="--hue:45;">
-      <img class="gallery__ph" src="assets/gallery/rihla.jpeg" alt="Reuni Alumni Conqueror Generation" loading="lazy">
+      <img class="gallery__ph" src="assets/gallery/rihla.jpeg" alt="Foto bersama santri dan pendamping saat rihlah di bawah pohon" loading="lazy">
       <figcaption><span>Perfotoan Rihlah Santri</span><small>2022</small></figcaption>
     </figure>
     <figure class="gallery__item reveal-up" style="--hue:33;">
-      <img class="gallery__ph" src="assets/gallery/rihlahwati.jpeg" alt="Kegiatan Muhadhoroh Santri" loading="lazy">
+      <img class="gallery__ph" src="assets/gallery/rihlahwati.jpeg" alt="Foto bersama santriwati dan pendamping saat rihlah di depan monumen bola dunia" loading="lazy">
       <figcaption><span>Perfotoan Rihlah SantriWati</span><small>2022</small></figcaption>
     </figure>
   </div>
@@ -438,7 +495,7 @@
     </article>
     <article class="memory-card reveal-up" style="--rot:-1.5deg;">
       <span class="memory-card__mark">&ldquo;</span>
-      <p>Tangis dan tawa bercampur di malam terakhir, sebelum 43 saudara seperjuangan pulang membawa jalan masing-masing.</p>
+      <p>Tangis dan tawa bercampur di malam terakhir, sebelum <span data-alumni-count>42</span> saudara seperjuangan pulang membawa jalan masing-masing.</p>
       <span class="memory-card__tag">Malam Perpisahan</span>
     </article>
     <article class="memory-card memory-card--wide reveal-up" style="--rot:1deg;">
@@ -454,19 +511,19 @@
   <div class="stats__pattern" aria-hidden="true"></div>
   <div class="stats__grid">
     <div class="stat reveal-up">
-      <span class="stat__num" data-count="42">0</span>
+      <span class="stat__num" data-count="42" data-alumni-count>42</span>
       <span class="stat__label">Jumlah Alumni</span>
     </div>
     <div class="stat reveal-up">
-      <span class="stat__num" data-count="5">0</span>
+      <span class="stat__num" data-count="5">5</span>
       <span class="stat__label">Program & Kegiatan</span>
     </div>
     <div class="stat reveal-up">
-      <span class="stat__num" data-count="13">0</span>
+      <span class="stat__num" data-count="13">13</span>
       <span class="stat__label">Total Kegiatan Angkatan</span>
     </div>
     <div class="stat reveal-up">
-      <span class="stat__num" data-count="2023">0</span>
+      <span class="stat__num" data-count="2023" data-format="year">2023</span>
       <span class="stat__label">Tahun Wisuda</span>
     </div>
   </div>
@@ -514,32 +571,32 @@
 
   <div class="faq__list" id="faqList">
     <div class="faq__item reveal-up">
-      <button class="faq__question" aria-expanded="false">
+      <button class="faq__question" id="faq-question-1" aria-controls="faq-answer-1" aria-expanded="true">
         <span>Apa arti nama "Conqueror Generation"?</span>
         <span class="faq__icon"></span>
       </button>
-      <div class="faq__answer"><p>Nama ini melambangkan semangat pantang menyerah santri Angkatan ke-V dalam menaklukkan tantangan zaman, tanpa meninggalkan nilai-nilai keislaman yang telah ditanamkan sejak awal.</p></div>
+      <div class="faq__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p>Nama ini melambangkan semangat pantang menyerah santri Angkatan ke-V dalam menaklukkan tantangan zaman, tanpa meninggalkan nilai-nilai keislaman yang telah ditanamkan sejak awal.</p></div>
     </div>
     <div class="faq__item reveal-up">
-      <button class="faq__question" aria-expanded="false">
+      <button class="faq__question" id="faq-question-2" aria-controls="faq-answer-2" aria-expanded="true">
         <span>Apakah website ini website resmi pesantren?</span>
         <span class="faq__icon"></span>
       </button>
-      <div class="faq__answer"><p>Bukan. Website ini adalah identitas digital independen milik Alumni Angkatan ke-V, dikelola oleh Divisi Digital angkatan, terpisah dari kanal resmi pesantren.</p></div>
+      <div class="faq__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p>Bukan. Website ini adalah identitas digital independen milik Alumni Angkatan ke-V, dikelola oleh Divisi Digital angkatan, terpisah dari kanal resmi pesantren.</p></div>
     </div>
     <div class="faq__item reveal-up">
-      <button class="faq__question" aria-expanded="false">
+      <button class="faq__question" id="faq-question-3" aria-controls="faq-answer-3" aria-expanded="true">
         <span>Bagaimana cara bergabung atau memperbarui data alumni?</span>
         <span class="faq__icon"></span>
       </button>
-      <div class="faq__answer"><p>Silakan hubungi kami melalui kanal media sosial atau email resmi yang tercantum pada bagian Kontak di bawah.</p></div>
+      <div class="faq__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p>Silakan hubungi kami melalui kanal media sosial atau email resmi yang tercantum pada bagian Kontak di bawah.</p></div>
     </div>
     <div class="faq__item reveal-up">
-      <button class="faq__question" aria-expanded="false">
+      <button class="faq__question" id="faq-question-4" aria-controls="faq-answer-4" aria-expanded="true">
         <span>Apakah angkatan ini mengadakan reuni rutin?</span>
         <span class="faq__icon"></span>
       </button>
-      <div class="faq__answer"><p>Ya, reuni diadakan secara berkala dan diinformasikan lebih awal melalui grup komunikasi resmi dan media sosial angkatan.</p></div>
+      <div class="faq__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p>Ya, reuni diadakan secara berkala dan diinformasikan lebih awal melalui grup komunikasi resmi dan media sosial angkatan.</p></div>
     </div>
   </div>
 </section>
@@ -637,7 +694,7 @@
         <img src="assets/logo-crest.png" alt="Lambang Conqueror Generation" class="footer__brand-mark">
         <p>CONQUEROR<br>GENERATION</p>
       </div>
-      <p class="footer__tagline">Alumni ke&#8209;V Pesantren Ar&#8209;Raudlatul Hasanah 2 Lumut. 42 alumni, satu identitas, satu perjuangan yang sama sejak 2023.</p>
+      <p class="footer__tagline">Alumni ke&#8209;V Pesantren Ar&#8209;Raudlatul Hasanah 2 Lumut. <span data-alumni-count>42</span> alumni, satu identitas, satu perjuangan yang sama sejak 2023.</p>
       <div class="footer__social">
         <a href="https://www.instagram.com/graduation05.rh2?igsh=eGlqNWVmMHh1b2Q3&utm_source=qr" aria-label="Instagram" class="social-btn social-btn--dark"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
       </div>
