@@ -10,15 +10,18 @@
 <meta property="og:description" content="Identitas Digital Alumni ke-V Pesantren Ar-Raudlatul Hasanah 2 Lumut">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logo-crest.png">
-<link rel="icon" href="assets/logo-crest.png" type="image/png">
+<link rel="icon" href="assets/optimized/crest-96.webp" type="image/webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="src/styles/foundation.css">
+<link rel="stylesheet" href="src/styles/opening.css">
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Lewati ke konten</a>
 
 <!-- ============ LOADING SCREEN ============ -->
 <div class="loader is-hidden" id="loader" aria-hidden="true">
@@ -26,7 +29,7 @@
   <div class="loader__ring">
     <span class="loader__ring-line"></span>
     <span class="loader__shine"></span>
-    <img src="assets/logo-crest-full.png" alt="" class="loader__crest">
+    <img src="assets/optimized/crest-96.webp" alt="" class="loader__crest">
   </div>
   <div class="loader__label">CONQUEROR&nbsp;GENERATION</div>
   <div class="loader__sub">ANGKATAN&nbsp;KE&#8209;V &middot; GRADUATE&nbsp;2023</div>
@@ -44,14 +47,14 @@
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a href="#hero" class="nav__brand">
-      <img src="assets/logo-crest.png" alt="Lambang Conqueror Generation" class="nav__brand-mark">
+      <img src="assets/optimized/crest-96.webp" width="32" height="48" alt="Lambang Conqueror Generation" class="nav__brand-mark">
       <span class="nav__brand-text">CONQUEROR<em>GEN.</em></span>
     </a>
 
-    <nav class="nav__links" id="navLinks">
+    <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
       <a href="#about" data-nav>Tentang</a>
       <a href="#timeline" data-nav>Perjalanan</a>
-      <a href="#names" data-nav><span data-alumni-count>42</span> Alumni</a>
+      <a href="#names" data-nav><span><span data-alumni-count>42</span> Alumni</span></a>
       <a href="#gallery" data-nav>Dokumentasi</a>
       <a href="#faq" data-nav>FAQ</a>
       <a href="#contact" class="nav__cta" data-nav>Kontak</a>
@@ -65,11 +68,11 @@
 
 <!-- Mobile menu overlay -->
 <div class="mobile-menu" id="mobileMenu" inert>
-  <nav class="mobile-menu__links">
+  <nav class="mobile-menu__links" aria-label="Navigasi mobile">
     <a href="#about" data-nav>Tentang</a>
     <a href="#philosophy" data-nav>Filosofi</a>
     <a href="#timeline" data-nav>Perjalanan</a>
-    <a href="#names" data-nav><span data-alumni-count>42</span> Alumni</a>
+    <a href="#names" data-nav><span><span data-alumni-count>42</span> Alumni</span></a>
     <a href="#sebaran" data-nav>Sebaran Alumni</a>
     <a href="#gallery" data-nav>Dokumentasi</a>
     <a href="#memories" data-nav>Kenangan</a>
@@ -80,41 +83,34 @@
   <div class="mobile-menu__foot">Angkatan ke-V &middot; Ar-Raudlatul Hasanah 2 Lumut</div>
 </div>
 
-<main>
+<main id="mainContent" tabindex="-1">
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
-  <div class="hero__bg" aria-hidden="true">
-    <div class="hero__grid"></div>
-    <div class="hero__glow hero__glow--1"></div>
-    <div class="hero__glow hero__glow--2"></div>
-    <svg class="hero__pattern" viewBox="0 0 400 400" aria-hidden="true">
-      <defs>
-        <pattern id="islamicPattern" width="50" height="50" patternUnits="userSpaceOnUse">
-          <path d="M25 2 L48 25 L25 48 L2 25 Z" fill="none" stroke="currentColor" stroke-width="0.4"/>
-          <circle cx="25" cy="25" r="10" fill="none" stroke="currentColor" stroke-width="0.4"/>
-        </pattern>
-      </defs>
-      <rect width="400" height="400" fill="url(#islamicPattern)"/>
-    </svg>
-    <img src="assets/logo-crest-full.png" alt="" aria-hidden="true" class="hero__bg-crest">
-  </div>
-
   <div class="hero__content">
-    <p class="hero__eyebrow reveal-up" style="--d:1">ALUMNI KE&#8209;V &middot; PESANTREN AR&#8209;RAUDLATUL HASANAH 2 LUMUT &middot; GRADUATE 2023</p>
+    <p class="hero__eyebrow"><span>ALUMNI KE&#8209;V &middot; PESANTREN AR&#8209;RAUDLATUL HASANAH 2 LUMUT</span><span class="hero__edition">GRADUATE 2023</span></p>
 
     <h1 class="hero__title">
-      <span class="hero__title-line reveal-up" style="--d:2">CONQUEROR</span>
-      <span class="hero__title-line hero__title-line--accent reveal-up" style="--d:3">GENERATION</span>
+      <span class="hero__title-line">CONQUEROR</span>
+      <span class="hero__title-line hero__title-line--accent">GENERATION</span>
     </h1>
 
-    <p class="hero__subtitle reveal-up" style="--d:4">
+
+    <figure class="hero__photo">
+      <picture>
+        <source type="image/webp" srcset="assets/optimized/angkatan-480.webp 480w, assets/optimized/angkatan-768.webp 768w, assets/optimized/angkatan-1080.webp 1080w" sizes="(max-width: 860px) 92vw, 54vw">
+        <img src="assets/gallery/fotoangkatan.jpeg" width="1080" height="546" alt="Foto bersama angkatan dengan papan Conqueror Generation" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption><span>Perfotoan Angkatan</span><span>2022 &nbsp; / &nbsp; CONQUEROR</span></figcaption>
+    </figure>
+
+    <p class="hero__subtitle">
       Satu angkatan, dua kekuatan — akar keilmuan agama yang dalam,
       dipadukan dengan kecakapan teknologi masa kini. Ini adalah bukti bahwa
       santri mampu berdiri sejajar dengan siapa pun, di ruang manapun.
     </p>
 
-    <div class="hero__actions reveal-up" style="--d:5">
+    <div class="hero__actions">
       <a href="#about" class="btn btn--primary">
         <span>Kenali Kami</span>
         <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -122,12 +118,13 @@
       <a href="#gallery" class="btn btn--ghost">Lihat Dokumentasi</a>
     </div>
 
-    <div class="hero__meta reveal-up" style="--d:6">
+    <div class="hero__meta">
       <div class="hero__meta-item"><span class="hero__meta-num" data-count="2023" data-format="year">2023</span><span class="hero__meta-label">Tahun Wisuda</span></div>
       <div class="hero__meta-divider"></div>
       <div class="hero__meta-item"><span class="hero__meta-num" data-count="42" data-alumni-count>42</span><span class="hero__meta-label">Alumni</span></div>
       <div class="hero__meta-divider"></div>
       <div class="hero__meta-item"><span class="hero__meta-num" data-count="5">5</span><span class="hero__meta-label">Generasi ke&#8209;</span></div>
+      <p class="hero__closing">Enam tahun. Satu perisai.</p>
     </div>
   </div>
 

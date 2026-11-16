@@ -7,30 +7,37 @@ export function initAnimations(reducedMotion: MediaQueryList): void {
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
     let cursorActive = false;
+    let frame = 0;
+    const stopCursor = (): void => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      cursorActive = false;
+      cursorDot.classList.remove('is-active');
+      cursorRing.classList.remove('is-active');
+    };
 
     window.addEventListener('mousemove', (e) => {
+      if (reducedMotion.matches || document.hidden) return;
       mouseX = e.clientX; mouseY = e.clientY;
       cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%,-50%)`;
       if (!cursorActive) {
         cursorDot.classList.add('is-active');
         cursorRing.classList.add('is-active');
         cursorActive = true;
+        frame = requestAnimationFrame(animateRing);
       }
     });
-    document.addEventListener('mouseleave', () => {
-      cursorDot.classList.remove('is-active');
-      cursorRing.classList.remove('is-active');
-      cursorActive = false;
-    });
+    document.addEventListener('mouseleave', stopCursor);
+    reducedMotion.addEventListener('change', stopCursor);
+    document.addEventListener('visibilitychange', stopCursor);
 
     // Ring trails behind the dot with easing (lerp) for a smooth premium feel
     const animateRing = (): void => {
       ringX += (mouseX - ringX) * 0.16;
       ringY += (mouseY - ringY) * 0.16;
       cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%,-50%)`;
-      requestAnimationFrame(animateRing);
+      frame = requestAnimationFrame(animateRing);
     }
-    requestAnimationFrame(animateRing);
 
     // Grow the ring over interactive elements
     const interactiveSelector = 'a, button, .faq__question, input, textarea, [role="button"]';

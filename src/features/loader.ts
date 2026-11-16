@@ -7,7 +7,8 @@ export function initLoader(reducedMotion: MediaQueryList): void {
   window.addEventListener('unhandledrejection', dismissLoader);
   if (loader && !reducedMotion.matches) loader.classList.remove('is-hidden');
   function finishLoading() {
-    setTimeout(() => { dismissLoader(); clearTimeout(loaderTimeout); }, 1400);
+    dismissLoader();
+    clearTimeout(loaderTimeout);
   }
   if (document.readyState === 'complete') finishLoading();
   else window.addEventListener('load', finishLoading, { once: true });

@@ -1,6 +1,6 @@
 # Conqueror Generation
 
-Website alumni dengan Vite + Vanilla TypeScript. Tahap 2 mempertahankan desain dan konten Tahap 1. Tidak menggunakan React atau framework UI.
+Website alumni dengan Vite + Vanilla TypeScript. Tahap 3B memperbarui fondasi visual, navbar dan hero; section lain mempertahankan desain serta kontennya. Tidak menggunakan React atau framework UI.
 
 ## Menjalankan
 
@@ -75,6 +75,18 @@ Font Google dan Google Maps diblokir pada tes agar hasil tidak bergantung jaring
 - Checkpoint sebelum migrasi: `7ff4068` (Tahap 1 lengkap).
 - `STAGE1_REPORT.md` adalah catatan historis; perintah pengujian terkini ada di README ini.
 - Ketidaksesuaian email Gmail vs `mailto:` domain pesantren belum diubah dan tetap menunggu verifikasi pemilik.
-- Tahap 3 belum dimulai. Arahnya **A Living Digital Yearbook**: fotografi asli sebagai pusat cerita, editorial/cinematic/nostalgic, identitas navy–gold, animasi intentional, mobile, aksesibilitas, reduced motion, dan performa. Hindari template SaaS generik, grid monoton, glassmorphism berlebihan, serta pengubahan wajah/isi foto.
+- Tahap 3B selesai; lihat `STAGE3B_REPORT.md`. Tahap 3C menunggu persetujuan visual. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
+
+## Fondasi visual Tahap 3B
+
+`src/styles/foundation.css` menyediakan token dan font lokal; `src/styles/opening.css` mengatur navbar/hero. Token baru diterapkan pada area pembuka agar section lain belum ikut dirombak. Font lama untuk section lain tetap tersedia seperti sebelumnya; lisensi font lokal disertakan di `public/licenses/`.
+
+Foto hero memakai turunan di `assets/optimized/`, bukan menimpa foto asli. Untuk membuat ulang turunan dengan versi Sharp yang dikunci di lockfile:
+
+```sh
+node scripts/prepare-hero.mjs
+```
+
+Screenshot terbaru berada di `test-results/stage3b-build-{320,390,768,1440}.png` dan `test-results/stage3b-menu-build-390.png`. Tes lokal memuat font navbar/hero dari file lokal; font Google untuk section lama serta layanan peta tidak menjadi dasar validasi visual.
 
 Referensi konfigurasi: [Vite](https://vite.dev/guide/) dan [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html).

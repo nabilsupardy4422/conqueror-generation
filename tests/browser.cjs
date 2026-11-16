@@ -46,6 +46,13 @@ const production = process.argv.includes('--production');
       await send('Page.navigate',{url}); await delay(4200);
       const state=await evaluate(`({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,names:document.querySelectorAll('#namesGrid .name-item').length,cities:document.querySelectorAll('#sebaranLegend .sebaran-pill').length,years:[...document.querySelectorAll('[data-format="year"]')].map(e=>e.textContent),count:[...document.querySelectorAll('[data-alumni-count]')].map(e=>e.textContent),loader:document.querySelector('#loader').classList.contains('is-hidden'),overflow:document.body.style.overflow,hero:[...document.querySelectorAll('.hero__title-line')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return [b.left,b.right]})})`);
       assert(state.scrollWidth<=width); assert.equal(state.names,42); assert.equal(state.cities,15); assert.deepEqual(state.years,['2023','2023']); assert(state.count.every(n=>n==='42')); assert(state.loader); assert.equal(state.overflow,''); assert(state.hero.every(([l,r])=>l>=0 && r<=width),JSON.stringify(state));
+      assert(await evaluate(`document.querySelector('.hero__photo img').naturalWidth>0 && getComputedStyle(document.querySelector('.hero__photo img')).objectFit==='contain'`));
+      assert(await evaluate(`document.fonts.check('16px "Yearbook Sans"') && document.fonts.check('16px "Yearbook Serif"')`));
+      assert(await evaluate(`document.querySelectorAll('[data-nav][aria-current]').length===0`));
+      await evaluate(`document.querySelector('.skip-link').focus()`);
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert(await evaluate(`document.activeElement.id==='mainContent'`));
       await evaluate(`document.querySelector('.faq__question').click()`);
       assert(await evaluate(`!document.querySelector('.faq__answer').hidden && document.querySelector('.faq__question').getAttribute('aria-expanded')==='true'`));
       await evaluate(`document.querySelectorAll('.faq__question')[1].click()`);
@@ -61,14 +68,22 @@ const production = process.argv.includes('--production');
       if(width<861){
         await evaluate(`document.querySelector('#navBurger').click()`);
         assert(await evaluate(`!document.querySelector('#mobileMenu').inert && document.activeElement.closest('#mobileMenu')!==null`));
+        assert(await evaluate(`document.querySelector('main').inert && document.body.style.overflow==='hidden'`));
+        if(width===390){
+          await delay(300);
+          const menuShot=await send('Page.captureScreenshot',{format:'png'});
+          fs.writeFileSync(path.join(root,`test-results/stage3b-menu-${production?'build':'dev'}-390.png`),Buffer.from(menuShot.data,'base64'));
+        }
         await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8});
         assert(await evaluate(`document.activeElement.id==='navBurger'`));
         await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});
         assert(await evaluate(`document.querySelector('#mobileMenu').inert && document.activeElement.id==='navBurger' && document.body.style.overflow===''`));
         await evaluate(`document.querySelector('#navBurger').click(); document.querySelector('#mobileMenu a').click()`);
         assert(await evaluate(`document.querySelector('#mobileMenu').inert && document.body.style.overflow===''`));
+        assert(await evaluate(`document.activeElement.id==='about' && !document.querySelector('main').inert`));
       }
       await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(1200);
+      assert(await evaluate(`document.querySelector('.nav__links a[href="#gallery"]').getAttribute('aria-current')==='location'`));
       assert(await evaluate(`document.querySelectorAll('#gallery img').length===6 && [...document.querySelectorAll('#gallery img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.length>0)`));
       assert(await evaluate(`parseFloat(document.querySelector('#timelineFill').style.height)>0 && parseFloat(document.querySelector('#scrollProgress').style.width)>0 && document.querySelector('#backToTop').classList.contains('is-visible')`));
       assert(await evaluate(`document.querySelector('#year').textContent===String(new Date().getFullYear()) && document.querySelectorAll('#sebaranNodes .sebaran-node__city').length===15`));
@@ -76,10 +91,17 @@ const production = process.argv.includes('--production');
       for(let attempt=0; attempt<30 && !(await evaluate(`scrollY<5`)); attempt++) await delay(100);
       assert(await evaluate(`scrollY<5`), 'back-to-top scrollY='+await evaluate('scrollY'));
       await evaluate(`scrollTo({top:0,behavior:'instant'})`); await delay(500);
+      assert(await evaluate(`document.querySelectorAll('[data-nav][aria-current]').length===0`));
       fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
-      const shot=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(root,`test-results/stage2-${production?'build':'dev'}-${width}.png`),Buffer.from(shot.data,'base64'));
+      const shot=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(root,`test-results/stage3b-${production?'build':'dev'}-${width}.png`),Buffer.from(shot.data,'base64'));
       console.log(`PASS ${width}px: layout, counters, FAQ, slider, menu`);
     }
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:120,y:180});
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await delay(150);
+    assert(await evaluate(`getComputedStyle(document.querySelector('.hero__photo picture')).animationName==='none' && !document.querySelector('#cursorRing').classList.contains('is-active')`));
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    console.log('PASS dynamic reduced motion, active navigation, skip link, background inert and local fonts');
     await send('Emulation.setScriptExecutionDisabled',{value:true});
     await send('Page.navigate',{url}); await delay(600);
     assert(await evaluate(`document.querySelectorAll('#namesGrid .name-item').length===42 && document.querySelectorAll('#sebaranLegend .sebaran-pill').length===15 && getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && getComputedStyle(document.querySelector('#loader')).visibility==='hidden' && document.querySelector('.faq__answer').getBoundingClientRect().height>0 && document.body.style.overflow===''`));
