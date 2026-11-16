@@ -82,10 +82,29 @@ const production = process.argv.includes('--production');
         assert(await evaluate(`document.querySelector('#mobileMenu').inert && document.body.style.overflow===''`));
         assert(await evaluate(`document.activeElement.id==='about' && !document.querySelector('main').inert`));
       }
+      for (const section of ['about','timeline','journey-graduation']) {
+        await evaluate(`document.getElementById('${section}').scrollIntoView({behavior:'instant'})`);
+        await delay(700);
+        assert(await evaluate(`document.documentElement.scrollWidth<=innerWidth`));
+          if(section==='about' && width<=620) {
+            assert(await evaluate(`document.querySelector('.about__side').getBoundingClientRect().bottom<=document.querySelector('.about__body').getBoundingClientRect().top`),'About heading must not overlap its story');
+          }
+        if(section==='journey-graduation') {
+          assert(await evaluate(`document.querySelector('.journey-nav a[aria-current="step"]').hash==='#journey-graduation'`));
+          assert(await evaluate(`[...document.querySelectorAll('.journey-photo img')].every(img=>img.complete && img.naturalWidth>0)`));
+        }
+        const capture=await send('Page.captureScreenshot',{format:'png'});
+        fs.writeFileSync(path.join(root,`test-results/stage3c-${section}-${width}.png`),Buffer.from(capture.data,'base64'));
+      }
+      await evaluate(`document.querySelector('.journey-nav a[href="#journey-2019"]').focus()`);
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      await delay(1400);
+      assert(await evaluate(`document.activeElement.id==='journey-2019' && document.querySelector('.journey-nav a[aria-current="step"]').hash==='#journey-2019'`));
       await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(1200);
       assert(await evaluate(`document.querySelector('.nav__links a[href="#gallery"]').getAttribute('aria-current')==='location'`));
       assert(await evaluate(`document.querySelectorAll('#gallery img').length===6 && [...document.querySelectorAll('#gallery img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.length>0)`));
-      assert(await evaluate(`parseFloat(document.querySelector('#timelineFill').style.height)>0 && parseFloat(document.querySelector('#scrollProgress').style.width)>0 && document.querySelector('#backToTop').classList.contains('is-visible')`));
+      assert(await evaluate(`parseFloat(document.querySelector('#timelineFill').style.getPropertyValue('--journey-progress'))>0 && parseFloat(document.querySelector('#scrollProgress').style.width)>0 && document.querySelector('#backToTop').classList.contains('is-visible')`));
       assert(await evaluate(`document.querySelector('#year').textContent===String(new Date().getFullYear()) && document.querySelectorAll('#sebaranNodes .sebaran-node__city').length===15`));
       await evaluate(`document.querySelector('#backToTop').click()`);
       for(let attempt=0; attempt<30 && !(await evaluate(`scrollY<5`)); attempt++) await delay(100);
@@ -105,7 +124,8 @@ const production = process.argv.includes('--production');
     await send('Emulation.setScriptExecutionDisabled',{value:true});
     await send('Page.navigate',{url}); await delay(600);
     assert(await evaluate(`document.querySelectorAll('#namesGrid .name-item').length===42 && document.querySelectorAll('#sebaranLegend .sebaran-pill').length===15 && getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && getComputedStyle(document.querySelector('#loader')).visibility==='hidden' && document.querySelector('.faq__answer').getBoundingClientRect().height>0 && document.body.style.overflow===''`));
-    console.log('PASS JavaScript disabled: content, FAQ, loader, scroll');
+    assert(await evaluate(`[...document.querySelectorAll('.timeline__item')].length===5 && [...document.querySelectorAll('.timeline__item')].every(e=>getComputedStyle(e).opacity==='1') && document.querySelectorAll('.journey-nav a').length===5`));
+    console.log('PASS JavaScript disabled: story, timeline, content, FAQ, loader, scroll');
     await send('Emulation.setScriptExecutionDisabled',{value:false});
     const injected=await send('Page.addScriptToEvaluateOnNewDocument',{source:`delete window.IntersectionObserver; window.addEventListener('load',e=>e.stopImmediatePropagation(),true);`});
     await send('Page.navigate',{url}); await delay(4000);
@@ -123,7 +143,8 @@ const production = process.argv.includes('--production');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await send('Page.navigate',{url}); await delay(6500);
     assert(await evaluate(`getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && !document.querySelector('#voicesTrack').style.transform && document.querySelector('[data-count="42"]').textContent==='42'`));
-    console.log('PASS reduced motion: reveal, counters, autoplay');
+    assert(await evaluate(`getComputedStyle(document.querySelector('#timelineFill')).transitionDuration.split(',').every(t=>parseFloat(t)<0.01)`));
+    console.log('PASS reduced motion: timeline, reveal, counters, autoplay');
     assert.deepEqual(errors,[]); console.log('PASS no JavaScript exceptions');
   } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
 })().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});

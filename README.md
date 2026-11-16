@@ -75,7 +75,7 @@ Font Google dan Google Maps diblokir pada tes agar hasil tidak bergantung jaring
 - Checkpoint sebelum migrasi: `7ff4068` (Tahap 1 lengkap).
 - `STAGE1_REPORT.md` adalah catatan historis; perintah pengujian terkini ada di README ini.
 - Ketidaksesuaian email Gmail vs `mailto:` domain pesantren belum diubah dan tetap menunggu verifikasi pemilik.
-- Tahap 3B selesai; lihat `STAGE3B_REPORT.md`. Tahap 3C menunggu persetujuan visual. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
+- Tahap 3B tersimpan pada checkpoint `656a905`. Tahap 3C selesai; lihat `STAGE3C_REPORT.md`. Tahap 3D menunggu persetujuan. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
 
 ## Fondasi visual Tahap 3B
 
@@ -90,3 +90,7 @@ node scripts/prepare-hero.mjs
 Screenshot terbaru berada di `test-results/stage3b-build-{320,390,768,1440}.png` dan `test-results/stage3b-menu-build-390.png`. Tes lokal memuat font navbar/hero dari file lokal; font Google untuk section lama serta layanan peta tidak menjadi dasar validasi visual.
 
 Referensi konfigurasi: [Vite](https://vite.dev/guide/) dan [TypeScript strict](https://www.typescriptlang.org/tsconfig/strict.html).
+
+## About dan Journey Tahap 3C
+
+`src/styles/story.css` mengatur komposisi About dan timeline saja. `src/features/timeline.ts` memperbarui progress dan milestone aktif melalui scroll scheduler yang sudah ada. Narasi dan tautan milestone tetap tersedia tanpa JavaScript. Screenshot: `test-results/stage3c-{about,timeline,journey-graduation}-{320,390,768,1440}.png`.

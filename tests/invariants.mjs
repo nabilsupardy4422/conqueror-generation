@@ -18,8 +18,14 @@ const html = readFileSync('index.html', 'utf8');
 assert.deepEqual([...html.matchAll(/class="name-item__name">([^<]+)</g)].map(m => m[1]), ALUMNI_NAMES);
 assert.deepEqual([...html.matchAll(/class="sebaran-pill"><strong>([^<]+)<\/strong><span>(\d+)<\/span>/g)].map(m => ({name:m[1], count:Number(m[2])})), ALUMNI_CITIES);
 const expectedHtml = original('index.html').toString().replace('<script src="script.js"></script>', '<script type="module" src="/src/main.ts"></script>').replaceAll('script.js', 'src/main.ts');
-const afterHero = text => normalize(text.slice(text.indexOf('<!-- ============ HAMASAH')));
-assert.equal(afterHero(html), afterHero(expectedHtml), 'All content after hero must remain unchanged');
+const stage3b = execFileSync('git', ['show', '656a905:index.html']).toString();
+const section = (text, id) => text.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</section>'))[0];
+const protectedContent = text => normalize(text.replace(section(text,'about'),'').replace(section(text,'timeline'),'').replace(/<link rel="stylesheet" href="src\/styles\/story.css">\r?\n/,''));
+assert.equal(protectedContent(html), protectedContent(stage3b), 'Navbar, hero and every other section remain unchanged');
+for (const id of ['about','timeline']) {
+  const prose = text => [...section(text,id).matchAll(/<(p|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m=>normalize(m[2]));
+  assert.deepEqual(prose(html),prose(stage3b), id+' story and headings unchanged');
+}
 const subtitle = text => text.match(/<p class="hero__subtitle[^"]*"[^>]*>([\s\S]*?)<\/p>/)[1].trim();
 assert.equal(normalize(subtitle(html)), normalize(subtitle(expectedHtml)), 'Hero narrative unchanged');
 const oldCss = normalize(original('style.css'));

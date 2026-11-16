@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="src/styles/foundation.css">
 <link rel="stylesheet" href="src/styles/opening.css">
+<link rel="stylesheet" href="src/styles/story.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Lewati ke konten</a>
@@ -148,12 +149,13 @@
 <!-- ============ TENTANG KAMI ============ -->
 <section class="about" id="about">
   <div class="about__side">
-    <p class="eyebrow reveal-up">01 &mdash; TENTANG KAMI</p>
-    <h2 class="section-title reveal-up">Bukan sekadar nama,<br>ini sebuah <span class="text-gold">pernyataan.</span></h2>
+    <p class="eyebrow">01 &mdash; TENTANG KAMI</p>
+    <h2 class="section-title">Bukan sekadar nama,<br>ini sebuah <span class="text-gold">pernyataan.</span></h2>
+    <img class="about__seal" src="assets/optimized/crest-96.webp" alt="Lambang Conqueror Generation" width="56" height="88" loading="lazy">
   </div>
 
   <div class="about__body">
-    <p class="about__lead reveal-up">
+    <p class="about__lead">
       <strong>Conqueror Generation</strong> lahir dari perjalanan panjang santri
       Angkatan ke&#8209;V Pesantren Ar&#8209;Raudlatul Hasanah 2 Lumut. Nama ini kami
       pilih bukan sebagai simbol kesombongan, melainkan pengingat: bahwa setiap
@@ -163,19 +165,19 @@
     </p>
 
     <div class="about__grid">
-      <div class="about__block reveal-up">
+      <div class="about__block">
         <span class="about__block-index">Makna</span>
         <p>“Conqueror” merepresentasikan semangat pantang menyerah santri dalam
         menaklukkan tantangan zaman, tanpa pernah melepas akar keislaman yang
         telah ditanamkan sejak hari pertama menginjakkan kaki di pesantren.</p>
       </div>
-      <div class="about__block reveal-up">
+      <div class="about__block">
         <span class="about__block-index">Visi</span>
         <p>Menjadi angkatan yang dikenang bukan hanya karena kekompakannya, tapi
         karena kontribusi nyata alumni di tengah masyarakat — sebagai pemimpin,
         pendidik, profesional, dan penggerak teknologi yang berakhlak.</p>
       </div>
-      <div class="about__block reveal-up">
+      <div class="about__block">
         <span class="about__block-index">Misi</span>
         <p>Merawat silaturahmi antar alumni, mendokumentasikan jejak perjuangan
         angkatan, serta menjadi wadah kolaborasi dan inovasi lintas generasi
@@ -271,50 +273,61 @@
 <!-- ============ TIMELINE ============ -->
 <section class="timeline" id="timeline">
   <div class="timeline__head">
-    <p class="eyebrow reveal-up">04 &mdash; PERJALANAN</p>
-    <h2 class="section-title reveal-up">Jejak yang <span class="text-gold">membentuk kami</span></h2>
+    <p class="eyebrow">04 &mdash; PERJALANAN</p>
+    <h2 class="section-title">Jejak yang <span class="text-gold">membentuk kami</span></h2>
+    <nav class="journey-nav" aria-label="Milestone perjalanan">
+      <a href="#journey-2017"><span>2017</span><span>Langkah Pertama</span></a>
+      <a href="#journey-2019"><span>2019</span><span>Ujian Pertengahan</span></a>
+      <a href="#journey-2021"><span>2021</span><span>Ramadhan di Tanah Rantau</span></a>
+      <a href="#journey-exam"><span>2023</span><span>Ujian Akhir</span></a>
+      <a href="#journey-graduation"><span>2023</span><span>Kelulusan Angkatan ke-V</span></a>
+    </nav>
   </div>
 
   <div class="timeline__track">
     <div class="timeline__line" aria-hidden="true"><span class="timeline__line-fill" id="timelineFill"></span></div>
 
-    <div class="timeline__item reveal-up">
+    <div class="timeline__item" id="journey-2017" tabindex="-1">
       <div class="timeline__dot"></div>
       <span class="timeline__year">2017</span>
       <h3>Langkah Pertama</h3>
       <p>Awal baru menginjakkan kaki di Ar-Raudlatul Hasanah 2 Lumut, memulai enam tahun perjalanan yang akan membentuk karakter seumur hidup.</p>
     </div>
 
-    <div class="timeline__item timeline__item--right reveal-up">
+    <div class="timeline__item" id="journey-2019" tabindex="-1">
       <div class="timeline__dot"></div>
       <span class="timeline__year">2019</span>
       <h3>Ujian Pertengahan</h3>
       <p>Fase santri dimulai — di sinilah benih kepemimpinan dan kekompakan angkatan pertama kali diuji.</p>
     </div>
 
-    <div class="timeline__item reveal-up">
+    <div class="timeline__item timeline__item--ramadhan" id="journey-2021" tabindex="-1">
       <div class="timeline__dot"></div>
       <span class="timeline__year">2021</span>
       <h3>Ramadhan di Tanah Rantau</h3>
       <p>Puasa dan taraweh berjamaah jauh dari rumah, mempertebal rasa saudara yang tak lagi bisa dijelaskan dengan kata-kata.</p>
     </div>
 
-    <div class="timeline__item timeline__item--right reveal-up">
+    <div class="timeline__item timeline__item--exam" id="journey-exam" tabindex="-1">
       <div class="timeline__dot"></div>
       <span class="timeline__year">2023</span>
       <h3>Ujian Akhir</h3>
       <p>Rangkaian ujian penutup masa pendidikan — puncak dari enam tahun disiplin, hafalan, dan perjuangan bersama.</p>
     </div>
 
-    <div class="timeline__item reveal-up">
+    <div class="timeline__item timeline__item--graduation" id="journey-graduation" tabindex="-1">
       <div class="timeline__dot"></div>
       <span class="timeline__year timeline__year--final">18 RAMADHAN 1444 H &middot; 2023</span>
       <h3>Kelulusan Angkatan ke-V</h3>
       <p>Wisuda yang bertepatan dengan malam-malam mulia Ramadhan — menandai lahirnya identitas "Conqueror Generation" yang sesungguhnya.</p>
+      <div class="journey-photos">
+        <figure class="journey-photo"><img src="assets/gallery/wisuda.jpeg" width="1080" height="382" alt="Wisuda Angkatan Conqueror Generation 2023" loading="lazy" decoding="async"><figcaption>Perfotoan Wisuda Santri &middot; 2023</figcaption></figure>
+        <figure class="journey-photo"><img src="assets/gallery/wisudawati.jpeg" width="1080" height="720" alt="Foto bersama wisudawati dan pendamping di panggung wisuda" loading="lazy" decoding="async"><figcaption>Perfotoan Wisuda SantriWati &middot; 2023</figcaption></figure>
+      </div>
     </div>
   </div>
 
-  <p class="timeline__closing reveal-up">Enam tahun. Satu perisai. <span data-alumni-count>42</span> saudara yang tak pernah benar-benar berpisah.</p>
+  <p class="timeline__closing">Enam tahun. Satu perisai. <span data-alumni-count>42</span> saudara yang tak pernah benar-benar berpisah.</p>
 </section>
 
 <!-- ============ DINDING NAMA ============ -->
