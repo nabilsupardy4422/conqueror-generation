@@ -10,8 +10,10 @@ export function About({ content }: { content: AboutContent }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 65%'] });
+  const edge = useTransform(scrollYProgress, [0, .3], [10, 0]);
   const scaleY = useTransform(scrollYProgress, [0, 1], [.08, 1]);
   return <div ref={ref} className={'glass-edition ' + styles.about}>
+    <m.div className={styles.overlapEdge} aria-hidden="true" style={{y: reduced ? 0 : edge}} />
     <div className={styles.identity} data-about-heading>
       <p className={styles.eyebrow}>{content.eyebrow}</p>
       <h2 dangerouslySetInnerHTML={{ __html: content.heading }} />

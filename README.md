@@ -167,3 +167,14 @@ Validasi: npm run typecheck, npm run build, npm test, npm run test:g2,
 npm run test:browser -- --production.
 Laporan: STAGE_G2_REPORT.md. Screenshot: test-results/g2-hero-full-{390,1440}.png
 dan test-results/g2-about-{390,1440}.png. G2 tidak melakukan deployment.
+
+## Stage G2.1
+
+Hamasah kini React dengan font Arab lokal, gold depth tanpa distorsi glyph, dan
+konten dari HTML asli. Navbar memakai velocity/dead zone serta pin untuk fokus
+keyboard/menu/reduced motion. Latar opening full-bleed; overlap hanya pada ruang
+background. Root yang berhasil dimigrasi tidak lagi memakai overflow-x hidden.
+
+Validasi: npm run test:g21, npm run test:g2, npm run test:browser -- --production.
+Laporan: STAGE_G2_1_REPORT.md. Screenshot terbaru: test-results/g21-*.png.
+Stage G3 belum dimulai; tidak ada deployment.

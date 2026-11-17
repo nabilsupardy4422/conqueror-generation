@@ -15,7 +15,8 @@
     "test:browser": "node tests/g2-regression.cjs",
     "test:quality": "node tests/quality.cjs --production",
     "test:glass": "node tests/glass.cjs --production",
-    "test:g2": "node tests/g2.cjs --production"
+    "test:g2": "node tests/g2.cjs --production",
+    "test:g21": "node tests/g21.cjs --production"
   },
   "devDependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",

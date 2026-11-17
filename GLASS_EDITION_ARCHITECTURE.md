@@ -128,3 +128,21 @@ reads navigation labels, Hero narrative and About content from that DOM.
 Current commands: npm run test:g2 for new opening behavior and npm run
 test:browser -- --production for migrated-page regression. Historical test and
 report files remain available. Stage G3 onward is not implemented.
+
+## G2.1 extension (18 November 2026)
+
+Opening now owns Hamasah as a fourth root, validated and snapshotted with the
+other opening hosts. Arabic text is read verbatim from the original DOM; it is
+never reconstructed glyph by glyph. Local Amiri WOFF2 and its OFL license are
+stored in assets/fonts/amiri. The fallback index HTML remains unchanged.
+
+Navigation uses a separate useScrollNavigation hook: velocity thresholds and
+travel hysteresis choose visible/hidden state, then a transform spring performs
+the transition. Focus/menu/reduced-motion pinning takes priority. No new vanilla
+navigation listener is introduced. Document focus listeners have explicit cleanup.
+
+The g21-openings root class is added only after a successful mount. It permits
+root horizontal overflow to remain visible for diagnosis; local decorative
+clipping remains inside the hero scene. Backgrounds are full width and inner
+content stays constrained. Reduced motion removes negative overlap margins.
+See STAGE_G2_1_REPORT.md for exact thresholds, width measurements and validation.

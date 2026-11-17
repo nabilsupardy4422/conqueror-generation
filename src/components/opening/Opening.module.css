@@ -40,3 +40,14 @@
  .identity img{width:90px}
 }
 @media(max-width:360px){.identity{grid-template-columns:minmax(0,1fr) 72px;gap:18px 12px}.identity h2{font-size:30px}.identity img{width:72px}}
+/* G2.1: the surface fills the viewport; narrative columns share a centered grid. */
+.about{padding:72px max(28px,calc((100% - 1320px)/2)) 90px;gap:6vw;border-top:1px solid #f2cb7038;border-radius:28px 28px 0 0;background:radial-gradient(ellipse at 72% 20%,#46505c66,transparent 56%),#091426!important}
+.narrative{padding-top:28px}
+.manifesto{background:linear-gradient(120deg,#ffffff1e,#ffffff03 60%),rgba(16,33,58,.38)!important;box-shadow:0 20px 60px #0003,inset 0 1px 0 #ffffff44!important}
+.manifesto:hover,.manifesto:focus-within{border-color:#f2cb7080}
+.overlapEdge{position:absolute;top:0;left:0;right:0;height:44px;border-top:1px solid #ffffff12;border-radius:inherit;pointer-events:none;background:linear-gradient(#ffffff05,transparent);z-index:-1}
+.chapters article{transition:border-color .2s}.chapters article:hover{border-color:#f2cb7066}
+@media(max-width:700px){.about{padding:48px 22px 60px;gap:26px;border-radius:22px 22px 0 0}.narrative{padding-top:0}.manifesto p{font-size:18px}.chapters p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.chapters article{transition:none}}
+@media(prefers-reduced-transparency:reduce){.manifesto{background:#10213a!important}}
+@supports not (backdrop-filter:blur(1px)){.manifesto{background:#10213a!important}}

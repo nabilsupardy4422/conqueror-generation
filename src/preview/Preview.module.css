@@ -73,3 +73,6 @@
  .embedded .hero{padding-top:28px;padding-bottom:48px}
  .embedded .photoFrame>.nav{margin-bottom:12px;gap:10px}
 }
+.embedded .scene{max-width:none}
+.embedded .hero{max-width:1440px;margin-inline:auto;padding-bottom:100px}
+@media(max-width:900px){.embedded .hero{padding-bottom:84px}}
