@@ -42,7 +42,7 @@ const production = process.argv.includes('--production');
     fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
     const url=server.resolvedUrls.local[0];
     console.log(production ? 'Testing production build' : 'Testing Vite dev server');
-    for(const width of [320,390,768,1440]) {
+    for(const width of [320,390,768,1024,1440]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
       await send('Page.navigate',{url}); await delay(4200);
       const state=await evaluate(`({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,names:document.querySelectorAll('#namesGrid .name-item').length,cities:document.querySelectorAll('#sebaranLegend .sebaran-pill').length,years:[...document.querySelectorAll('[data-format="year"]')].map(e=>e.textContent),count:[...document.querySelectorAll('[data-alumni-count]')].map(e=>e.textContent),loader:document.querySelector('#loader').classList.contains('is-hidden'),overflow:document.body.style.overflow,hero:[...document.querySelectorAll('.hero__title-line')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return [b.left,b.right]})})`);

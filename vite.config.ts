@@ -9,10 +9,12 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        return html.replace(/<a class="gallery__open"[\s\S]*?<\/a>/g, anchor => {
+        const resolved = html.replace(/<a class="gallery__open"[\s\S]*?<\/a>/g, anchor => {
           const src = anchor.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
           return src ? anchor.replace(/\bhref="[^"]+"/, `href="${src}"`) : anchor;
         });
+        const photo = resolved.match(/<a class="gallery__open"[^>]*href="([^"]+)"/)?.[1];
+        return photo ? resolved.replace(/(<meta property="og:image" content=")[^"]+/, `$1${photo}`) : resolved;
       },
     },
   }],

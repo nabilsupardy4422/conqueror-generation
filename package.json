@@ -12,7 +12,8 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node tests/invariants.mjs",
-    "test:browser": "node tests/browser.cjs"
+    "test:browser": "node tests/browser.cjs",
+    "test:quality": "node tests/quality.cjs --production"
   },
   "devDependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",

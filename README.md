@@ -77,7 +77,7 @@ Font Google dan Google Maps diblokir pada tes agar hasil tidak bergantung jaring
 - Checkpoint sebelum migrasi: `7ff4068` (Tahap 1 lengkap).
 - `STAGE1_REPORT.md` adalah catatan historis; perintah pengujian terkini ada di README ini.
 - Ketidaksesuaian email Gmail vs `mailto:` domain pesantren belum diubah dan tetap menunggu verifikasi pemilik.
-- Tahap 3B tersimpan pada checkpoint `656a905`. Tahap 3C tersimpan pada checkpoint `35010b4`. Tahap 3D selesai; lihat `STAGE3D_REPORT.md`. Tahap 3E menunggu evaluasi. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
+- Tahap 3B tersimpan pada checkpoint `656a905`. Tahap 3C tersimpan pada checkpoint `35010b4`. Tahap 3D selesai; lihat `STAGE3D_REPORT.md`. Tahap 3E selesai; lihat `STAGE3E_REPORT.md`. Belum ada deployment atau Glass Edition. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
 
 ## Fondasi visual Tahap 3B
 
@@ -104,3 +104,22 @@ Pencarian menyaring 42 nama dalam urutan sumber, tanpa mengubah nomor atau data.
 Turunan 480/768 px dibuat terpisah (tanpa crop) dengan `node scripts/prepare-gallery.mjs`; asal, dimensi, dan ukuran tercatat di `assets/optimized/gallery/manifest.json`. Desktop dan lightbox memakai foto asli. Tidak ada dependency baru.
 
 Screenshot: `test-results/stage3d-{alumni,gallery,lightbox}-{320,390,768,1440}.png`. Tes meliputi pencarian, empty state/reset, seluruh foto, keyboard, sentuh teremulasi, error gambar, reduced motion, dan fallback tanpa JavaScript.
+
+## Final polish & QA Tahap 3E
+
+Checkpoint sebelum tahap ini: `1733638`. `src/styles/finishing.css` menyelaraskan token, tipografi section lama, FAQ, Kontak, dan Footer. Alamat email yang ditampilkan tetap berbeda dari mailto; keduanya dipertahankan dan diberi catatan verifikasi untuk pemilik.
+
+Cursor berhenti menjadwalkan frame ketika sudah mencapai pointer. Parallax dibatasi 10 px dan mati pada mobile/reduced motion; testimonial memiliki tombol Jeda. Logo besar menggunakan turunan lossless WebP, dengan sumber PNG tetap tersimpan. Regenerasi: `node scripts/prepare-logos.mjs`.
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run test:browser -- --production
+npm run test:quality
+node tests/firefox.cjs
+```
+
+Chrome regression dan QA mencakup 320/390/768/1024/1440 px. Firefox memakai executable Windows yang terpasang dan protokol BiDi tanpa dependency baru. `test-results/stage3e-measurements.json` mencatat sampel kontras, initial layout shift, dan LCP localhost; hasil tersebut bukan Core Web Vitals lapangan. Screenshot full-page: `test-results/stage3e-full-{390,1440}.png`.
+
+Font Latin menggunakan keluarga lokal; Amiri masih berasal dari Google Fonts dengan fallback serif. Open Graph memakai foto asli dengan URL aset build relatif; URL absolut dan canonical perlu ditetapkan setelah domain hosting dikonfirmasi. Jangan menyimpulkan kesiapan deployment dari build saja.

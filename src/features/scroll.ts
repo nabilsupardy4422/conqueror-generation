@@ -17,14 +17,18 @@ export function initScroll(reducedMotion: MediaQueryList, updateTimelineFill: ()
   // Subtle parallax drift for the atmospheric crest watermarks
   const parallaxEls = document.querySelectorAll<HTMLElement>('.names-wall__crest, .farewell__crest');
   function updateParallax() {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || window.innerWidth < 1024) {
+      parallaxEls.forEach(el => el.style.removeProperty('transform'));
+      return;
+    }
     parallaxEls.forEach(el => {
       const parent = el.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       const viewportCenter = window.innerHeight / 2;
       const sectionCenter = rect.top + rect.height / 2;
-      const offset = (sectionCenter - viewportCenter) * -0.06;
+      const offset = Math.max(-10, Math.min(10, (sectionCenter - viewportCenter) * -0.02));
       el.style.transform = `translate(-50%, calc(-50% + ${offset}px))`;
     });
   }
@@ -45,6 +49,8 @@ export function initScroll(reducedMotion: MediaQueryList, updateTimelineFill: ()
   updateScrollProgress();
   updateNavState();
   updateParallax();
+  reducedMotion.addEventListener('change', updateParallax);
+  window.addEventListener('resize', updateParallax);
 
   backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });

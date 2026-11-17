@@ -16,11 +16,22 @@ export function initTestimonials(reducedMotion: MediaQueryList): void {
 
   // Pause while users interact, while hidden, or when motion is reduced.
   let voiceAutoplay: ReturnType<typeof setInterval> | undefined;
+  let paused = false;
+  const pause = document.querySelector<HTMLButtonElement>('#voicePause');
+  if (pause) {
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.textContent = paused ? 'Lanjutkan' : 'Jeda';
+      pause.setAttribute('aria-pressed', String(paused));
+      updateAutoplay();
+    });
+  }
   const voicesSlider = document.querySelector<HTMLElement>('.voices__slider');
   if (!voicesSlider) return;
   const updateAutoplay = (): void => {
     clearInterval(voiceAutoplay);
-    if (!reducedMotion.matches && !document.hidden &&
+    if (!paused && !reducedMotion.matches && !document.hidden &&
         !voicesSlider.matches(':hover') && !voicesSlider.contains(document.activeElement)) {
       voiceAutoplay = setInterval(() => goToVoice(voiceIndex + 1), 6000);
     }

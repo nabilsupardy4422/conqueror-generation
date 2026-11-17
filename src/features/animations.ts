@@ -3,7 +3,7 @@ export function initAnimations(reducedMotion: MediaQueryList): void {
   const cursorRing = document.getElementById('cursorRing');
   const isFinePointer = window.matchMedia('(pointer:fine)').matches;
 
-  if (!reducedMotion.matches && isFinePointer && cursorDot && cursorRing) {
+  if (isFinePointer && cursorDot && cursorRing) {
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
     let cursorActive = false;
@@ -24,8 +24,9 @@ export function initAnimations(reducedMotion: MediaQueryList): void {
         cursorDot.classList.add('is-active');
         cursorRing.classList.add('is-active');
         cursorActive = true;
-        frame = requestAnimationFrame(animateRing);
+        ringX = mouseX; ringY = mouseY;
       }
+      if (!frame) frame = requestAnimationFrame(animateRing);
     });
     document.addEventListener('mouseleave', stopCursor);
     reducedMotion.addEventListener('change', stopCursor);
@@ -33,10 +34,13 @@ export function initAnimations(reducedMotion: MediaQueryList): void {
 
     // Ring trails behind the dot with easing (lerp) for a smooth premium feel
     const animateRing = (): void => {
+      frame = 0;
       ringX += (mouseX - ringX) * 0.16;
       ringY += (mouseY - ringY) * 0.16;
       cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%,-50%)`;
-      frame = requestAnimationFrame(animateRing);
+      if (Math.abs(mouseX - ringX) + Math.abs(mouseY - ringY) > 0.1) {
+        frame = requestAnimationFrame(animateRing);
+      }
     }
 
     // Grow the ring over interactive elements
