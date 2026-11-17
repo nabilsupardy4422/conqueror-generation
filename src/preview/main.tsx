@@ -98,7 +98,7 @@ function Preview() {
               <a className={styles.secondaryLink} href="./index.html#gallery">Jelajahi Kenangan <span aria-hidden="true">&#8599;</span></a>
             </div>
           </m.div>
-          <p className={styles.origin}>PESANTREN AR-RAUDLATUL HASANAH 2 <span>Lumut, Sumatera Utara</span></p>
+          <p className={styles.origin}>Pondok Pesantren Ar-Raudlatul Hasanah 2 Lumut <span>Sumatera Utara</span></p>
         </div>
 
         <m.figure className={styles.photoFrame} id="memory-view" role="tabpanel" aria-labelledby={`memory-tab-${active}`} tabIndex={0}
@@ -130,7 +130,6 @@ function Preview() {
             <p className={styles.factDescription} role="status"><span className={styles.sealDot} aria-hidden="true" />{selectedFact.text}</p>
           </GlassPanel>
         </m.div>
-        <div className={styles.edition}><span className={styles.editionLine} /><span>ALUMNI KE-V<br /><strong>GRADUATE 2023</strong></span></div>
       </main>
     </div>
   </div>;

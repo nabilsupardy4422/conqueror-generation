@@ -32,8 +32,8 @@ const production = process.argv.includes('--production');
     const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
     ws = new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
     await new Promise(r=>ws.onopen=r);
-    let id=0; const pending=new Map(); const errors=[];
-    ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id){const p=pending.get(m.id); pending.delete(m.id); m.error?p.reject(m.error):p.resolve(m.result);} if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);};
+    let id=0; const pending=new Map(); const errors=[]; const consoleErrors=[];
+    ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id){const p=pending.get(m.id); pending.delete(m.id); m.error?p.reject(m.error):p.resolve(m.result);} if(m.method==='Runtime.consoleAPICalled' && m.params.type==='error')consoleErrors.push(m.params.args.map(a=>a.value).join(' ')); if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);};
     const send=(method,params={})=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('CDP timeout: '+method)),15000);pending.set(++id,{resolve:r=>{clearTimeout(timer);resolve(r);},reject:e=>{clearTimeout(timer);reject(e);}});ws.send(JSON.stringify({id,method,params}));});
     const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails)); return r.result.value;};
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
@@ -43,7 +43,8 @@ const production = process.argv.includes('--production');
 
     const url=server.resolvedUrls.local[0];
     for(const width of [320,390,768,1024,1440]) {
-      await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      await send('Emulation.setDeviceMetricsOverride',{width,height:width<=390?844:900,deviceScaleFactor:1,mobile:width<=390});
+      await send('Emulation.setTouchEmulationEnabled',{enabled:width<=390});
       await send('Page.navigate',{url});await delay(2200);
       assert.equal(await evaluate(`document.querySelector('#faqList').dataset.framework`),'react');
       const existing=await send('Page.captureScreenshot',{format:'png'});
@@ -54,6 +55,8 @@ const production = process.argv.includes('--production');
       assert(await evaluate(`document.querySelector('.faq__answer').hidden`));
       await send('Page.navigate',{url:new URL('glass-lab.html',url).href});await delay(1800);
       assert(await evaluate(`document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('h1').length===1`));
+      assert(await evaluate(`!/glass lab|glass edition|prototype|yearbook|existing website|stage/i.test(document.body.innerText+' '+document.title)`));
+      assert(await evaluate(`[...document.querySelectorAll('button, a')].every(e=>e.getBoundingClientRect().height>=44)`));
       assert(await evaluate(`document.querySelector('meta[name="robots"]').content==='noindex,nofollow'`));
       assert(await evaluate(`[...document.querySelectorAll('main img')].every(i=>i.complete && i.naturalWidth>0 && Math.abs(i.width/i.height-i.naturalWidth/i.naturalHeight)<0.02)`));
 
@@ -76,13 +79,30 @@ const production = process.argv.includes('--production');
       await evaluate("document.querySelector('#memory-tab-0').click();document.querySelector('[aria-pressed]').click()");
       await delay(600);
       assert(await evaluate(`document.querySelector('figure img').getBoundingClientRect().bottom < document.querySelector('[aria-label="Identitas angkatan"]').getBoundingClientRect().top`));
+      if(width<=390){
+        await evaluate(`document.querySelector('[aria-label="Foto berikutnya"]').scrollIntoView({block:'center'})`);
+        const point=await evaluate(`(()=>{const r=document.querySelector('[aria-label="Foto berikutnya"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await delay(600);
+        assert(await evaluate("document.querySelector('#memory-tab-1').getAttribute('aria-selected')==='true'"));
+        await evaluate("document.querySelector('#memory-tab-0').click()");
+        await delay(600);
+      }
+      const destinations=await evaluate("[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))");
+      for(const destination of destinations){
+        const response=await fetch(new URL(destination,url));
+        assert.equal(response.status,200);
+        const fragment=destination.split('#')[1];
+        if(fragment) assert((await response.text()).includes('id="'+fragment+'"'));
+      }
       await evaluate(`document.activeElement.blur();scrollTo({top:0,behavior:'instant'})`);
       const shot=await send('Page.captureScreenshot',{format:'png'});
-      fs.writeFileSync(path.join(root,`test-results/g1-revision-${width}.png`),Buffer.from(shot.data,'base64'));
+      fs.writeFileSync(path.join(root,`test-results/g1-final-${width}.png`),Buffer.from(shot.data,'base64'));
       // Capture the full composition, including content below the mobile fold.
       const metrics=await send('Page.getLayoutMetrics');
       const full=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:metrics.cssContentSize.width,height:metrics.cssContentSize.height,scale:1}});
-      fs.writeFileSync(path.join(root,`test-results/g1-revision-full-${width}.png`),Buffer.from(full.data,'base64'));
+      fs.writeFileSync(path.join(root,`test-results/g1-final-full-${width}.png`),Buffer.from(full.data,'base64'));
       console.log('PASS G1 '+width+'px: React FAQ, original photos, keyboard tabs, next photo, facts and unobstructed image');
     }
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'},{name:'prefers-reduced-transparency',value:'reduce'}]});
@@ -92,6 +112,7 @@ const production = process.argv.includes('--production');
     assert(await evaluate(`getComputedStyle(document.querySelector('button')).transform==='none'`));
     await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...button});
     assert(await evaluate(`getComputedStyle(document.querySelector('[aria-label="Identitas angkatan"]')).backgroundColor==='rgb(16, 33, 58)'`));
+    assert.deepEqual(consoleErrors,[]);
     await send('Emulation.setEmulatedMedia',{features:[]});
     await send('Network.setBlockedURLs',{urls:['*mount-*.js','*/src/app/mount.tsx*','*fonts.googleapis.com*','*fonts.gstatic.com*']});
     await send('Page.navigate',{url});await delay(1600);
