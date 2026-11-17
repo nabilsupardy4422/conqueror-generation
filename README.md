@@ -1,6 +1,6 @@
 # Conqueror Generation
 
-Website alumni dengan Vite + Vanilla TypeScript. Tahap 3B memperbarui navbar/hero, Tahap 3C About/timeline, dan Tahap 3D direktori alumni serta galeri dokumentasi. Tidak menggunakan React atau framework UI.
+Website alumni dengan Vite + TypeScript strict; branch Glass Edition memulai migrasi React secara bertahap pada G1. Tahap 3B memperbarui navbar/hero, Tahap 3C About/timeline, dan Tahap 3D direktori alumni serta galeri dokumentasi. Tidak menggunakan React atau framework UI.
 
 ## Menjalankan
 
@@ -123,3 +123,29 @@ node tests/firefox.cjs
 Chrome regression dan QA mencakup 320/390/768/1024/1440 px. Firefox memakai executable Windows yang terpasang dan protokol BiDi tanpa dependency baru. `test-results/stage3e-measurements.json` mencatat sampel kontras, initial layout shift, dan LCP localhost; hasil tersebut bukan Core Web Vitals lapangan. Screenshot full-page: `test-results/stage3e-full-{390,1440}.png`.
 
 Font Latin menggunakan keluarga lokal; Amiri masih berasal dari Google Fonts dengan fallback serif. Open Graph memakai foto asli dengan URL aset build relatif; URL absolut dan canonical perlu ditetapkan setelah domain hosting dikonfirmasi. Jangan menyimpulkan kesiapan deployment dari build saja.
+
+## Glass Edition ? Stage G1
+
+Branch: `feature/glass-edition`. Checkpoint website Tahap 3E: `7ca4e64`.
+
+Jalankan `npm run dev`, lalu buka:
+
+- `/`: website existing, FAQ kini mengambil alih state melalui React dengan fallback vanilla jika chunk gagal.
+- `/glass-lab.html`: pratinjau fondasi visual G1, palette, glass panel, dan interaksi Motion. Ini bukan redesign hero G2.
+
+React/React DOM 19.3.1, Motion 14.14.0, dan tipe React dikunci di lockfile. TSX memakai strict mode. Struktur dan aturan handoff ada di `GLASS_EDITION_ARCHITECTURE.md`; hasil pengujian dan batas migrasi ada di `STAGE_G1_REPORT.md`.
+
+```sh
+npm run typecheck
+npm run build
+npm test
+npm run test:glass
+node tests/glass.cjs
+npm run test:browser -- --production
+npm run test:quality
+node tests/firefox.cjs
+```
+
+`test:glass` memeriksa hasil production; `node tests/glass.cjs` memeriksa server dev. Screenshot G1: `test-results/g1-glass-full-{320,390,768,1024,1440}.png` serta `g1-existing-{width}.png`. Website HTML dan stylesheet existing dibandingkan persis dengan checkpoint, selain tes integritas data/foto dan interaksi yang sudah tersedia.
+
+G1 memakai satu React island, bukan klaim migrasi penuh seluruh section. React runtime menambah JavaScript; Motion features hanya diperlukan oleh specimen saat ini. G2 belum dimulai dan belum ada deployment.

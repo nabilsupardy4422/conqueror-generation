@@ -20,7 +20,13 @@ function init(): void {
   initAnimations(reducedMotion);
   initCounters(reducedMotion);
   initScroll(reducedMotion, initTimeline());
-  initFaq();
+  // React owns only the FAQ island in G1. Keep the static HTML and vanilla
+  // enhancement available if this optional chunk cannot be loaded.
+  const disposeFaq = initFaq();
+  void import('./app/mount.tsx').then(({ mountFaq }) => {
+    disposeFaq();
+    try { mountFaq(); } catch { initFaq(); }
+  }).catch(() => { /* The vanilla controller remains active if the chunk fails. */ });
   initTestimonials(reducedMotion);
   initFooter();
   initGallery(reducedMotion);

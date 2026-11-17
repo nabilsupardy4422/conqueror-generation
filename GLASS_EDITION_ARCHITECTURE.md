@@ -1,0 +1,89 @@
+# Glass Edition — G1 architecture and migration contract
+
+## Scope and baseline
+
+Branch: `feature/glass-edition`. Stable previous version: **7ca4e64**, containing the verified Stage 3E website. Do not reset, overwrite original assets, or deploy this branch during review.
+
+G1 establishes React, strict TSX, Motion, reusable glass primitives and a separate review surface. It deliberately does **not** convert or redesign every section at once. `index.html` remains the complete, single-source HTML fallback for the existing website. Tests compare it and its styles exactly with the Stage 3E checkpoint.
+
+The user's Glass Edition brief supersedes the earlier prohibition on glass/React for this branch. DESIGN_DIRECTION.md and previous reports remain historical records; their original content is not rewritten.
+
+## Two entry points
+
+| URL | Purpose |
+| --- | --- |
+| `/index.html` or `/` | Existing yearbook with the first React-controlled island: FAQ behavior, existing appearance |
+| `/glass-lab.html` | Noindex G1 design-system specimen, React + Motion + CSS Modules; not the future hero |
+
+Vite builds both pages. No router, backend, paid map service, new API key or deployment integration is introduced.
+
+## Ownership and safe handoff
+
+`src/main.ts` remains the orchestration entry during incremental migration. Existing navigation, timeline, alumni search, distribution, gallery, cursor, loader, counter, slider and footer initializers run once, outside React effects.
+
+FAQ handoff:
+
+1. Static HTML is visible before JS, including every answer.
+2. The vanilla FAQ controller attaches immediately and returns a cleanup function.
+3. React loads asynchronously. Before handing over, the old click listeners are removed.
+4. `mountFaq()` reads the original questions/answers and current open item from the DOM, then creates one React root inside `#faqList`. React preserves the current open item and the single-open behavior.
+5. A WeakMap prevents duplicate root creation. React StrictMode is enabled; legacy initialization is not placed inside an effect that could execute twice.
+6. If the React chunk fails, the vanilla controller remains active. If mounting fails synchronously, the vanilla controller is restored. A React error boundary preserves all FAQ answers as readable HTML if rendering fails.
+
+The `answerHtml`/boundary markup comes only from checked-in repository HTML, never user input or remote content. It preserves original markup without maintaining a second version of the stories. This bridge is transitional; later migration should give each section a typed content model and regenerate its static fallback from that model.
+
+Do not let React and vanilla controllers mutate the same subtree. Every subsequent section migration must remove its previous event ownership at the handoff and keep a no-JS baseline. G1 uses Vite's built-in TSX transform and normal full-page reload on source changes; Fast Refresh is intentionally not added while the legacy shell has document-wide listeners.
+
+## Structure
+
+```text
+src/
+  main.ts                         Existing bootstrap + asynchronous FAQ handoff
+  app/
+    mount.tsx                     Root registry, content adapter and error boundary
+    MotionProvider.tsx            Shared duration/easing, reduced-motion policy
+    motion-features.ts            Lazy domAnimation bundle
+  components/
+    faq/Faq.tsx                   Controlled, typed React accordion
+  design-system/
+    tokens.css                    Scoped Glass Edition palette and surface tokens
+    Glass.module.css              Panel/control CSS Modules
+    Glass.tsx                     GlassPanel and GlassButton primitives
+  preview/
+    main.tsx                      G1 specimen and state examples
+    Preview.module.css            Responsive specimen composition
+  features/                       Existing controllers retained during migration
+  data/alumni.ts                  Original 42 names and 15 regions, unchanged
+```
+
+## Design and motion contract
+
+- Palette: Deep Navy #0B1528, Midnight #101F36, Golden Yellow #E8B84B, Honey #D5A33F, Ivory #F6F1E7, Soft White #F8F8F4.
+- Gold has a visible typographic/interactive role. Text remains on a sufficiently opaque surface; photos are not tinted or cropped to simulate glass.
+- Tokens are scoped to `.glass-edition`, so the specimen cannot change approved sections accidentally.
+- Panel blur is 12 px desktop / 8 px mobile. Non-supporting browsers get a more opaque background. Reduced transparency makes the surface solid; forced colors has a dedicated fallback.
+- Interactive controls have 48 px minimum height, focus outline, hover and pressed states. No fake links or biographies are introduced.
+- MotionProvider supplies 200 ms with cubic-bezier(.2,.7,.2,1) and reducedMotion="user". GlassButton explicitly removes tap scale when reduced motion is active.
+- Only the needed DOM animation features load asynchronously. Motion is used in the G1 specimen; the existing FAQ keeps its already-tested CSS transition. The main page does not need the Motion feature bundle yet.
+
+## Subsequent stages, not implemented in G1
+
+| Stage | Ownership / work to migrate |
+| --- | --- |
+| G2 | Navigation, hero, About; keep menu focus/inert and image ratios |
+| G3 | Timeline and directory; preserve 42-name source and current semantics |
+| G4 | Distribution and gallery; 15-region counts total 42, explicit nongeographic constellation, touch/keyboard alternatives |
+| G5 | FAQ visual redesign, Contact, map loading/fallback, Footer |
+| G6 | Integrated art direction, performance/accessibility, remaining legacy cleanup and full QA |
+
+No placeholder components or empty modules are created for unimplemented stages. The existing implementations continue to provide every feature until their replacement is reviewed.
+
+## Risks and review requirements
+
+React adds a significant client-runtime cost compared with vanilla TS; chunk sizes are recorded in STAGE_G1_REPORT.md. It is not a performance improvement claim. Avoid shipping Motion features to routes that do not use them, and remeasure on real mobile hardware during G6.
+
+Content duplication, lost listener cleanup, two controllers on one DOM region, focus regressions, lazy-asset URL handling and static fallback drift are the key migration risks. Tests guard original content, assets, full legacy HTML/CSS, existing interactions and React-load failure.
+
+Email mismatch and relative Open Graph URL remain unresolved Stage 3E issues. No geographic coordinates, new alumni details or external service credentials are invented.
+
+References: [React createRoot and incremental roots](https://react.dev/reference/react-dom/client/createRoot), [Motion LazyMotion](https://motion.dev/docs/react-lazy-motion), [MotionConfig reduced-motion policy](https://motion.dev/docs/react-motion-config).

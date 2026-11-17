@@ -13,14 +13,22 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node tests/invariants.mjs",
     "test:browser": "node tests/browser.cjs",
-    "test:quality": "node tests/quality.cjs --production"
+    "test:quality": "node tests/quality.cjs --production",
+    "test:glass": "node tests/glass.cjs --production"
   },
   "devDependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",
     "@fontsource-variable/source-serif-4": "5.3.1",
     "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "sharp": "0.35.5",
     "typescript": "7.0.2",
     "vite": "8.3.8"
+  },
+  "dependencies": {
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

@@ -41,3 +41,9 @@ const assets = execFileSync('git', ['ls-tree', '-r', '--name-only', checkpoint, 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const file of assets) assert.equal(hash(readFileSync(file)),hash(original(file)),file);
 console.log(`PASS: exact alumni data, HTML fallback, content, email, CSS and ${assets.length} original assets match checkpoint ${checkpoint}`);
+
+assert.equal(normalize(html), normalize(execFileSync('git',['show','7ca4e64:index.html'])), 'G1 preserves the complete Stage 3E HTML fallback');
+for (const file of ['src/styles/foundation.css','src/styles/opening.css','src/styles/story.css','src/styles/yearbook.css','src/styles/finishing.css']) {
+  assert.equal(normalize(readFileSync(file)),normalize(execFileSync('git',['show',`7ca4e64:${file}`])),file+' preserved in G1');
+}
+console.log('PASS G1: complete existing page and styles unchanged');

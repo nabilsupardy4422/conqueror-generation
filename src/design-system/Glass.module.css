@@ -1,0 +1,11 @@
+.panel{background:var(--glass-surface);border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);border-radius:var(--glass-radius);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));padding:32px;min-width:0;color:var(--glass-ivory)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 22px;border:1px solid var(--glass-gold);border-radius:var(--glass-control-radius);background:var(--glass-gold);color:var(--glass-navy);font:600 14px/1.5 var(--font-ui);cursor:pointer;transition:background 160ms,border-color 160ms}
+.button:hover{background:var(--glass-ivory);border-color:var(--glass-ivory)}
+.button[aria-pressed=true]{background:var(--glass-honey);border-color:var(--glass-honey)}
+.button:disabled{cursor:not-allowed;opacity:.55}
+.button:focus-visible{outline:2px solid var(--glass-ivory);outline-offset:5px}
+.secondary{background:transparent;border-color:var(--glass-muted);color:var(--glass-ivory)}
+.secondary:hover{background:var(--glass-midnight);border-color:var(--glass-gold)}
+@media(max-width:620px){.panel{padding:24px}}
+@media(prefers-reduced-motion:reduce){.button{transition:none}}
+@media(forced-colors:active){.panel{backdrop-filter:none;box-shadow:none}.button{border:1px solid ButtonText}}
