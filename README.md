@@ -156,3 +156,14 @@ Buka /glass-lab.html untuk komposisi editorial dengan foto asli, navbar glass,
 pemilih tiga dokumentasi, dan panel identitas interaktif. Website original tetap
 terpisah. Laporan terbaru: G1_VISUAL_REVISION_REPORT.md.
 Screenshot revisi: test-results/g1-revision-full-{390,1440}.png.
+
+## Stage G2
+
+Buka / untuk Navbar, Hero dan About React dengan identitas visual G1.
+HTML existing tetap menjadi fallback tanpa JavaScript atau saat opening chunk
+gagal. Section lain mempertahankan controller dan tampilan existing.
+
+Validasi: npm run typecheck, npm run build, npm test, npm run test:g2,
+npm run test:browser -- --production.
+Laporan: STAGE_G2_REPORT.md. Screenshot: test-results/g2-hero-full-{390,1440}.png
+dan test-results/g2-about-{390,1440}.png. G2 tidak melakukan deployment.

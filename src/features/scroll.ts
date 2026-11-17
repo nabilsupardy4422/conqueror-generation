@@ -10,7 +10,7 @@ export function initScroll(reducedMotion: MediaQueryList, updateTimelineFill: ()
   const backToTop = document.getElementById('backToTop');
   function updateNavState() {
     const scrolled = window.scrollY > 40;
-    nav?.classList.toggle('is-scrolled', scrolled);
+    if (nav?.dataset.framework !== 'react') nav?.classList.toggle('is-scrolled', scrolled);
     backToTop?.classList.toggle('is-visible', window.scrollY > 600);
   }
 

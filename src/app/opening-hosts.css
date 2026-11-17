@@ -1,0 +1,7 @@
+﻿/* Only transferred hosts: legacy sections keep their existing styles. */
+#nav.g2-host{position:static;height:0;padding:0;border:0;background:none;transform:none;backdrop-filter:none}
+#hero.g2-host,#about.g2-host{display:block;margin:0;padding:0;min-height:0;max-width:none;width:100%;overflow:visible;scroll-margin-top:20px}
+#hero.g2-host::before,#hero.g2-host::after,#about.g2-host::before,#about.g2-host::after{content:none}
+.g2-host button,.g2-host a{-webkit-tap-highlight-color:transparent}
+.g2-host figure{margin-left:0;margin-right:0}
+

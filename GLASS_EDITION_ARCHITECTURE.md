@@ -104,3 +104,27 @@ Photo tabs use roving focus and arrow/Home/End keys; image preloading keeps the
 previous image visible during loading or failure. Only the decorative background
 moves with desktop pointers; photographs remain fully contained and unchanged.
 See G1_VISUAL_REVISION_REPORT.md for current verification and screenshots.
+
+## Stage G2 ownership (17 November 2026)
+
+The actual index page now mounts Navbar, Hero and About as React roots before
+legacy section controllers initialize. index.html and legacy styles remain the
+unaltered static fallback, including all original source text. The opening adapter
+reads navigation labels, Hero narrative and About content from that DOM.
+
+- src/app/opening.tsx validates source, snapshots hosts, and mounts with flushSync.
+  Synchronous failure restores the snapshots. Failed import starts vanilla nav.
+- React Navigation owns its scroll observer, mobile focus trap/inert lifecycle,
+  and delegated in-page anchors. Effect cleanup handles StrictMode safely.
+- The old initNavigation is only called when opening migration fails.
+  initScroll does not mutate a React-owned navbar.
+- CinematicHero is shared with the G1 lab. Its embedded variant uses in-page CTAs
+  and photo tabs inside the photo frame. The lab retains its own entry.
+- About keeps original heading, narrative and Makna/Visi/Misi text. Crest and
+  philosophy sections remain separate and unchanged.
+- CSS Modules and .g2-host resets isolate the migrated sections.
+- Hamasah remains between Hero and About, preserving the original section order.
+
+Current commands: npm run test:g2 for new opening behavior and npm run
+test:browser -- --production for migrated-page regression. Historical test and
+report files remain available. Stage G3 onward is not implemented.

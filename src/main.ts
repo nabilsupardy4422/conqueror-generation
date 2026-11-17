@@ -11,12 +11,18 @@ import { initTestimonials } from './features/testimonials.ts';
 import { initFooter } from './features/footer.ts';
 import { initGallery } from './features/gallery.ts';
 
-function init(): void {
+async function init(): Promise<void> {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   initLoader(reducedMotion);
+  let openingMounted = false;
+  try {
+    const { mountOpening } = await import('./app/opening.tsx');
+    mountOpening();
+    openingMounted = true;
+  } catch { /* Static opening and vanilla navigation remain usable. */ }
   initAlumni();
   initLocations();
-  initNavigation(reducedMotion);
+  if (!openingMounted) initNavigation(reducedMotion);
   initAnimations(reducedMotion);
   initCounters(reducedMotion);
   initScroll(reducedMotion, initTimeline());
@@ -33,7 +39,7 @@ function init(): void {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init, { once: true });
+  document.addEventListener('DOMContentLoaded', () => { void init(); }, { once: true });
 } else {
-  init();
+  void init();
 }
