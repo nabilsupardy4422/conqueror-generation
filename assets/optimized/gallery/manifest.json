@@ -1,0 +1,116 @@
+[
+  {
+    "source": "assets/gallery/fotoangkatan.jpeg",
+    "width": 1080,
+    "height": 546,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/fotoangkatan-480.webp",
+        "width": 480,
+        "height": 243,
+        "bytes": 41786
+      },
+      {
+        "path": "assets/optimized/gallery/fotoangkatan-768.webp",
+        "width": 768,
+        "height": 388,
+        "bytes": 87350
+      }
+    ]
+  },
+  {
+    "source": "assets/gallery/wisuda.jpeg",
+    "width": 1080,
+    "height": 382,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/wisuda-480.webp",
+        "width": 480,
+        "height": 170,
+        "bytes": 32358
+      },
+      {
+        "path": "assets/optimized/gallery/wisuda-768.webp",
+        "width": 768,
+        "height": 272,
+        "bytes": 67338
+      }
+    ]
+  },
+  {
+    "source": "assets/gallery/wisudawati.jpeg",
+    "width": 1080,
+    "height": 720,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/wisudawati-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 45768
+      },
+      {
+        "path": "assets/optimized/gallery/wisudawati-768.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 97498
+      }
+    ]
+  },
+  {
+    "source": "assets/gallery/arenagembira.jpeg",
+    "width": 1080,
+    "height": 607,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/arenagembira-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 34714
+      },
+      {
+        "path": "assets/optimized/gallery/arenagembira-768.webp",
+        "width": 768,
+        "height": 432,
+        "bytes": 71100
+      }
+    ]
+  },
+  {
+    "source": "assets/gallery/rihla.jpeg",
+    "width": 1080,
+    "height": 759,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/rihla-480.webp",
+        "width": 480,
+        "height": 337,
+        "bytes": 59074
+      },
+      {
+        "path": "assets/optimized/gallery/rihla-768.webp",
+        "width": 768,
+        "height": 540,
+        "bytes": 129658
+      }
+    ]
+  },
+  {
+    "source": "assets/gallery/rihlahwati.jpeg",
+    "width": 1080,
+    "height": 760,
+    "variants": [
+      {
+        "path": "assets/optimized/gallery/rihlahwati-480.webp",
+        "width": 480,
+        "height": 338,
+        "bytes": 28662
+      },
+      {
+        "path": "assets/optimized/gallery/rihlahwati-768.webp",
+        "width": 768,
+        "height": 540,
+        "bytes": 52272
+      }
+    ]
+  }
+]

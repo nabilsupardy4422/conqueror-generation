@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="src/styles/foundation.css">
 <link rel="stylesheet" href="src/styles/opening.css">
 <link rel="stylesheet" href="src/styles/story.css">
+<link rel="stylesheet" href="src/styles/yearbook.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Lewati ke konten</a>
@@ -332,64 +333,67 @@
 
 <!-- ============ DINDING NAMA ============ -->
 <section class="names-wall" id="names">
-  <span class="names-wall__crest" aria-hidden="true"><img src="assets/logo-crest-full.png" alt=""></span>
-  <span class="names-wall__vignette" aria-hidden="true"></span>
-  <span class="names-wall__pattern" aria-hidden="true"></span>
 
   <div class="names-wall__head">
-    <p class="eyebrow reveal-up">05 &mdash; DINDING NAMA</p>
-    <h2 class="section-title reveal-up"><span data-alumni-count>42</span> nama yang <span class="text-gold">menaklukkan bersama</span></h2>
-    <p class="names-wall__intro reveal-up">
+    <p class="eyebrow">05 &mdash; DINDING NAMA</p>
+    <h2 class="section-title"><span data-alumni-count>42</span> nama yang <span class="text-gold">menaklukkan bersama</span></h2>
+    <p class="names-wall__intro">
       Bukan sekadar daftar hadir. Ini adalah jejak abadi dari mereka yang
       menempuh enam tahun yang sama, di bawah lambang yang sama.
     </p>
   </div>
 
-  <div class="names-wall__grid" id="namesGrid">
-    <!-- Static fallback; kept in sync with ALUMNI_NAMES. -->
-    <div class="name-item"><span class="name-item__index">01</span><span class="name-item__name">Wildan Fahmi Hasibuan</span></div>
-    <div class="name-item"><span class="name-item__index">02</span><span class="name-item__name">Syahrial Akbar Panggabean</span></div>
-    <div class="name-item"><span class="name-item__index">03</span><span class="name-item__name">Kiki Aryani</span></div>
-    <div class="name-item"><span class="name-item__index">04</span><span class="name-item__name">Sri Muliani</span></div>
-    <div class="name-item"><span class="name-item__index">05</span><span class="name-item__name">Zaki Mubarak</span></div>
-    <div class="name-item"><span class="name-item__index">06</span><span class="name-item__name">Muhammaf Fachri Afdilla Tanjung</span></div>
-    <div class="name-item"><span class="name-item__index">07</span><span class="name-item__name">Ridho Fauzan</span></div>
-    <div class="name-item"><span class="name-item__index">08</span><span class="name-item__name">Anitia Wulandari Pasaribu</span></div>
-    <div class="name-item"><span class="name-item__index">09</span><span class="name-item__name">Rizky Junita</span></div>
-    <div class="name-item"><span class="name-item__index">10</span><span class="name-item__name">Indah Safitri</span></div>
-    <div class="name-item"><span class="name-item__index">11</span><span class="name-item__name">Yusradit</span></div>
-    <div class="name-item"><span class="name-item__index">12</span><span class="name-item__name">Rendra Hadi Simanjuntak</span></div>
-    <div class="name-item"><span class="name-item__index">13</span><span class="name-item__name">Ahmad Reza Gustiawan</span></div>
-    <div class="name-item"><span class="name-item__index">14</span><span class="name-item__name">Haikal Panggabean</span></div>
-    <div class="name-item"><span class="name-item__index">15</span><span class="name-item__name">Surya Ganda</span></div>
-    <div class="name-item"><span class="name-item__index">16</span><span class="name-item__name">Aulya Rahman</span></div>
-    <div class="name-item"><span class="name-item__index">17</span><span class="name-item__name">Fathurrahman An Naufal</span></div>
-    <div class="name-item"><span class="name-item__index">18</span><span class="name-item__name">Chairul Arif Pasaribu</span></div>
-    <div class="name-item"><span class="name-item__index">19</span><span class="name-item__name">Nurhidayat Lubis</span></div>
-    <div class="name-item"><span class="name-item__index">20</span><span class="name-item__name">Feriza Hidayat</span></div>
-    <div class="name-item"><span class="name-item__index">21</span><span class="name-item__name">Rizky Ramaidil Panggabean</span></div>
-    <div class="name-item"><span class="name-item__index">22</span><span class="name-item__name">Ilham Dongoran</span></div>
-    <div class="name-item"><span class="name-item__index">23</span><span class="name-item__name">Ilham Syah Pasaribu</span></div>
-    <div class="name-item"><span class="name-item__index">24</span><span class="name-item__name">Rahmat Mangiring Rizky Hutagalung</span></div>
-    <div class="name-item"><span class="name-item__index">25</span><span class="name-item__name">Yusran Nazra Rangkuti</span></div>
-    <div class="name-item"><span class="name-item__index">26</span><span class="name-item__name">Satria Darmawan</span></div>
-    <div class="name-item"><span class="name-item__index">27</span><span class="name-item__name">Azis Azara</span></div>
-    <div class="name-item"><span class="name-item__index">28</span><span class="name-item__name">Ari Suryadi Simorangkir</span></div>
-    <div class="name-item"><span class="name-item__index">29</span><span class="name-item__name">Janwar Saleh Pasaribu</span></div>
-    <div class="name-item"><span class="name-item__index">30</span><span class="name-item__name">Aldiansyah Tambunan</span></div>
-    <div class="name-item"><span class="name-item__index">31</span><span class="name-item__name">Nabil Adillah Supardy</span></div>
-    <div class="name-item"><span class="name-item__index">32</span><span class="name-item__name">Siti Adzkia Khairunnisa</span></div>
-    <div class="name-item"><span class="name-item__index">33</span><span class="name-item__name">Hasanah Artaty</span></div>
-    <div class="name-item"><span class="name-item__index">34</span><span class="name-item__name">Bella Tri Ananda</span></div>
-    <div class="name-item"><span class="name-item__index">35</span><span class="name-item__name">Rezky Revalisa</span></div>
-    <div class="name-item"><span class="name-item__index">36</span><span class="name-item__name">Kartika</span></div>
-    <div class="name-item"><span class="name-item__index">37</span><span class="name-item__name">Rahmadhani Meuraxa</span></div>
-    <div class="name-item"><span class="name-item__index">38</span><span class="name-item__name">Fathurrahma Syahraini</span></div>
-    <div class="name-item"><span class="name-item__index">39</span><span class="name-item__name">Nur Hafiza Maharaja</span></div>
-    <div class="name-item"><span class="name-item__index">40</span><span class="name-item__name">Gita Febiana Al Faiza Rambe</span></div>
-    <div class="name-item"><span class="name-item__index">41</span><span class="name-item__name">Fazriah Aulia</span></div>
-    <div class="name-item"><span class="name-item__index">42</span><span class="name-item__name">Sri Putri Aditya</span></div>
+  <div class="directory-tools" id="directoryTools" hidden>
+    <label for="alumniSearch">Cari nama alumni</label>
+    <div class="directory-search"><input id="alumniSearch" type="search" placeholder="Ketik nama..." autocomplete="off" aria-controls="namesGrid"><button id="alumniReset" type="button">Reset</button></div>
+    <p id="alumniStatus" role="status" aria-live="polite" aria-atomic="true">42 dari 42 alumni</p>
   </div>
+  <div class="names-wall__grid" id="namesGrid" role="list" aria-label="Daftar alumni Conqueror">
+    <!-- Static fallback; kept in sync with ALUMNI_NAMES. -->
+    <div class="name-item" role="listitem"><span class="name-item__index">01</span><span class="name-item__name">Wildan Fahmi Hasibuan</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">02</span><span class="name-item__name">Syahrial Akbar Panggabean</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">03</span><span class="name-item__name">Kiki Aryani</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">04</span><span class="name-item__name">Sri Muliani</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">05</span><span class="name-item__name">Zaki Mubarak</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">06</span><span class="name-item__name">Muhammaf Fachri Afdilla Tanjung</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">07</span><span class="name-item__name">Ridho Fauzan</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">08</span><span class="name-item__name">Anitia Wulandari Pasaribu</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">09</span><span class="name-item__name">Rizky Junita</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">10</span><span class="name-item__name">Indah Safitri</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">11</span><span class="name-item__name">Yusradit</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">12</span><span class="name-item__name">Rendra Hadi Simanjuntak</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">13</span><span class="name-item__name">Ahmad Reza Gustiawan</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">14</span><span class="name-item__name">Haikal Panggabean</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">15</span><span class="name-item__name">Surya Ganda</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">16</span><span class="name-item__name">Aulya Rahman</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">17</span><span class="name-item__name">Fathurrahman An Naufal</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">18</span><span class="name-item__name">Chairul Arif Pasaribu</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">19</span><span class="name-item__name">Nurhidayat Lubis</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">20</span><span class="name-item__name">Feriza Hidayat</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">21</span><span class="name-item__name">Rizky Ramaidil Panggabean</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">22</span><span class="name-item__name">Ilham Dongoran</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">23</span><span class="name-item__name">Ilham Syah Pasaribu</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">24</span><span class="name-item__name">Rahmat Mangiring Rizky Hutagalung</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">25</span><span class="name-item__name">Yusran Nazra Rangkuti</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">26</span><span class="name-item__name">Satria Darmawan</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">27</span><span class="name-item__name">Azis Azara</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">28</span><span class="name-item__name">Ari Suryadi Simorangkir</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">29</span><span class="name-item__name">Janwar Saleh Pasaribu</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">30</span><span class="name-item__name">Aldiansyah Tambunan</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">31</span><span class="name-item__name">Nabil Adillah Supardy</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">32</span><span class="name-item__name">Siti Adzkia Khairunnisa</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">33</span><span class="name-item__name">Hasanah Artaty</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">34</span><span class="name-item__name">Bella Tri Ananda</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">35</span><span class="name-item__name">Rezky Revalisa</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">36</span><span class="name-item__name">Kartika</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">37</span><span class="name-item__name">Rahmadhani Meuraxa</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">38</span><span class="name-item__name">Fathurrahma Syahraini</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">39</span><span class="name-item__name">Nur Hafiza Maharaja</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">40</span><span class="name-item__name">Gita Febiana Al Faiza Rambe</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">41</span><span class="name-item__name">Fazriah Aulia</span></div>
+    <div class="name-item" role="listitem"><span class="name-item__index">42</span><span class="name-item__name">Sri Putri Aditya</span></div>
+  </div>
+  <p class="directory-empty" id="alumniEmpty" hidden>Tidak ada nama yang cocok. Coba kata lain atau reset pencarian.</p>
 </section>
 
 <!-- ============ SEBARAN ALUMNI ============ -->
@@ -443,34 +447,57 @@
 <!-- ============ DOKUMENTASI ============ -->
 <section class="gallery" id="gallery">
   <div class="gallery__head">
-    <p class="eyebrow reveal-up">07 &mdash; DOKUMENTASI</p>
-    <h2 class="section-title reveal-up">Momen yang <span class="text-gold">terekam abadi</span></h2>
+    <p class="eyebrow">07 &mdash; DOKUMENTASI</p>
+    <h2 class="section-title">Momen yang <span class="text-gold">terekam abadi</span></h2>
   </div>
-
   <div class="gallery__grid">
-    <figure class="gallery__item gallery__item--wide reveal-up" style="--hue:42;">
-      <img class="gallery__ph" src="assets/gallery/wisuda.jpeg" alt="Wisuda Angkatan Conqueror Generation 2023" loading="lazy">
-      <figcaption><span>Perfotoan Wisuda Santri</span><small>2023</small></figcaption>
+    <figure class="gallery__item gallery__item--fotoangkatan">
+      <a class="gallery__open" href="assets/gallery/fotoangkatan.jpeg" aria-label="Buka foto: Foto bersama angkatan dengan papan Conqueror Generation" aria-describedby="memory-caption-1">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/fotoangkatan-480.webp 480w, assets/optimized/gallery/fotoangkatan-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 90vw, 1080px">
+        <img class="gallery__ph" src="assets/gallery/fotoangkatan.jpeg" alt="Foto bersama angkatan dengan papan Conqueror Generation" width="1080" height="546" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-1"><span>Perfotoan Angkatan</span><small>2022</small></figcaption>
     </figure>
-    <figure class="gallery__item reveal-up" style="--hue:28;">
-      <img class="gallery__ph" src="assets/gallery/wisudawati.jpeg" alt="Foto bersama wisudawati dan pendamping di panggung wisuda" loading="lazy">
-      <figcaption><span>Perfotoan Wisuda SantriWati</span><small>2023</small></figcaption>
+    <figure class="gallery__item gallery__item--wisuda">
+      <a class="gallery__open" href="assets/gallery/wisuda.jpeg" aria-label="Buka foto: Wisuda Angkatan Conqueror Generation 2023" aria-describedby="memory-caption-2">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/wisuda-480.webp 480w, assets/optimized/gallery/wisuda-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 45vw, 600px">
+        <img class="gallery__ph" src="assets/gallery/wisuda.jpeg" alt="Wisuda Angkatan Conqueror Generation 2023" width="1080" height="382" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-2"><span>Perfotoan Wisuda Santri</span><small>2023</small></figcaption>
     </figure>
-    <figure class="gallery__item reveal-up" style="--hue:36;">
-      <img class="gallery__ph" src="assets/gallery/arenagembira.jpeg" alt="Foto bersama peserta di panggung Arena Gembira" loading="lazy">
-      <figcaption><span>Arena Gembira</span><small>2022</small></figcaption>
+    <figure class="gallery__item gallery__item--wisudawati">
+      <a class="gallery__open" href="assets/gallery/wisudawati.jpeg" aria-label="Buka foto: Foto bersama wisudawati dan pendamping di panggung wisuda" aria-describedby="memory-caption-3">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/wisudawati-480.webp 480w, assets/optimized/gallery/wisudawati-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 45vw, 600px">
+        <img class="gallery__ph" src="assets/gallery/wisudawati.jpeg" alt="Foto bersama wisudawati dan pendamping di panggung wisuda" width="1080" height="720" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-3"><span>Perfotoan Wisuda SantriWati</span><small>2023</small></figcaption>
     </figure>
-    <figure class="gallery__item reveal-up" style="--hue:20;">
-      <img class="gallery__ph" src="assets/gallery/fotoangkatan.jpeg" alt="Foto bersama angkatan dengan papan Conqueror Generation" loading="lazy">
-      <figcaption><span>Perfotoan Angkatan</span><small>2022</small></figcaption>
+    <figure class="gallery__item gallery__item--arenagembira">
+      <a class="gallery__open" href="assets/gallery/arenagembira.jpeg" aria-label="Buka foto: Foto bersama peserta di panggung Arena Gembira" aria-describedby="memory-caption-4">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/arenagembira-480.webp 480w, assets/optimized/gallery/arenagembira-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 90vw, 1080px">
+        <img class="gallery__ph" src="assets/gallery/arenagembira.jpeg" alt="Foto bersama peserta di panggung Arena Gembira" width="1080" height="607" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-4"><span>Arena Gembira</span><small>2022</small></figcaption>
     </figure>
-    <figure class="gallery__item reveal-up" style="--hue:45;">
-      <img class="gallery__ph" src="assets/gallery/rihla.jpeg" alt="Foto bersama santri dan pendamping saat rihlah di bawah pohon" loading="lazy">
-      <figcaption><span>Perfotoan Rihlah Santri</span><small>2022</small></figcaption>
+    <figure class="gallery__item gallery__item--rihla">
+      <a class="gallery__open" href="assets/gallery/rihla.jpeg" aria-label="Buka foto: Foto bersama santri dan pendamping saat rihlah di bawah pohon" aria-describedby="memory-caption-5">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/rihla-480.webp 480w, assets/optimized/gallery/rihla-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 45vw, 600px">
+        <img class="gallery__ph" src="assets/gallery/rihla.jpeg" alt="Foto bersama santri dan pendamping saat rihlah di bawah pohon" width="1080" height="759" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-5"><span>Perfotoan Rihlah Santri</span><small>2022</small></figcaption>
     </figure>
-    <figure class="gallery__item reveal-up" style="--hue:33;">
-      <img class="gallery__ph" src="assets/gallery/rihlahwati.jpeg" alt="Foto bersama santriwati dan pendamping saat rihlah di depan monumen bola dunia" loading="lazy">
-      <figcaption><span>Perfotoan Rihlah SantriWati</span><small>2022</small></figcaption>
+    <figure class="gallery__item gallery__item--rihlahwati">
+      <a class="gallery__open" href="assets/gallery/rihlahwati.jpeg" aria-label="Buka foto: Foto bersama santriwati dan pendamping saat rihlah di depan monumen bola dunia" aria-describedby="memory-caption-6">
+        <picture><source type="image/webp" media="(max-width: 1023px)" srcset="assets/optimized/gallery/rihlahwati-480.webp 480w, assets/optimized/gallery/rihlahwati-768.webp 768w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) 45vw, 600px">
+        <img class="gallery__ph" src="assets/gallery/rihlahwati.jpeg" alt="Foto bersama santriwati dan pendamping saat rihlah di depan monumen bola dunia" width="1080" height="760" loading="lazy" decoding="async"></picture>
+        <span class="gallery__open-label" aria-hidden="true">Lihat foto <span>&#8599;</span></span>
+      </a>
+      <figcaption id="memory-caption-6"><span>Perfotoan Rihlah SantriWati</span><small>2022</small></figcaption>
     </figure>
   </div>
 </section>

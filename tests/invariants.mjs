@@ -18,13 +18,18 @@ const html = readFileSync('index.html', 'utf8');
 assert.deepEqual([...html.matchAll(/class="name-item__name">([^<]+)</g)].map(m => m[1]), ALUMNI_NAMES);
 assert.deepEqual([...html.matchAll(/class="sebaran-pill"><strong>([^<]+)<\/strong><span>(\d+)<\/span>/g)].map(m => ({name:m[1], count:Number(m[2])})), ALUMNI_CITIES);
 const expectedHtml = original('index.html').toString().replace('<script src="script.js"></script>', '<script type="module" src="/src/main.ts"></script>').replaceAll('script.js', 'src/main.ts');
-const stage3b = execFileSync('git', ['show', '656a905:index.html']).toString();
+const stage3c = execFileSync('git', ['show', '35010b4:index.html']).toString();
 const section = (text, id) => text.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</section>'))[0];
-const protectedContent = text => normalize(text.replace(section(text,'about'),'').replace(section(text,'timeline'),'').replace(/<link rel="stylesheet" href="src\/styles\/story.css">\r?\n/,''));
-assert.equal(protectedContent(html), protectedContent(stage3b), 'Navbar, hero and every other section remain unchanged');
-for (const id of ['about','timeline']) {
-  const prose = text => [...section(text,id).matchAll(/<(p|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m=>normalize(m[2]));
-  assert.deepEqual(prose(html),prose(stage3b), id+' story and headings unchanged');
+const protectedContent = text => normalize(text.replace(section(text,'names'),'').replace(section(text,'gallery'),'').replace(/<link rel="stylesheet" href="src\/styles\/yearbook.css">\r?\n/,''));
+assert.equal(protectedContent(html), protectedContent(stage3c), 'All sections outside directory and gallery unchanged');
+const directoryIntro = text => text.match(/<p class="names-wall__intro[^"]*">([\s\S]*?)<\/p>/)[1];
+assert.equal(normalize(directoryIntro(html)), normalize(directoryIntro(stage3c)), 'Directory story unchanged');
+const captions = text => [...section(text,'gallery').matchAll(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/g)].map(m=>normalize(m[1])).sort();
+assert.deepEqual(captions(html),captions(stage3c),'Original captions and years preserved');
+const photos = text => [...section(text,'gallery').matchAll(/<img[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/g)].map(m=>[m[1],m[2]]).sort();
+assert.deepEqual(photos(html),photos(stage3c),'Six original photos and alt text preserved');
+for (const file of ['src/styles/story.css','src/styles/opening.css','src/styles/foundation.css','src/features/timeline.ts','src/features/navigation.ts']) {
+  assert.equal(normalize(readFileSync(file)),normalize(execFileSync('git',['show',`35010b4:${file}`])),file+' unchanged');
 }
 const subtitle = text => text.match(/<p class="hero__subtitle[^"]*"[^>]*>([\s\S]*?)<\/p>/)[1].trim();
 assert.equal(normalize(subtitle(html)), normalize(subtitle(expectedHtml)), 'Hero narrative unchanged');

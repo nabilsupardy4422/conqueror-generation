@@ -39,6 +39,7 @@ const production = process.argv.includes('--production');
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
     // External services are outside this local regression test.
     await send('Network.setBlockedURLs',{urls:['*fonts.googleapis.com*','*fonts.gstatic.com*','*google.com/maps*']});
+    fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
     const url=server.resolvedUrls.local[0];
     console.log(production ? 'Testing production build' : 'Testing Vite dev server');
     for(const width of [320,390,768,1440]) {
@@ -101,7 +102,67 @@ const production = process.argv.includes('--production');
       await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
       await delay(1400);
       assert(await evaluate(`document.activeElement.id==='journey-2019' && document.querySelector('.journey-nav a[aria-current="step"]').hash==='#journey-2019'`));
-      await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(1200);
+      await evaluate(`document.querySelector('#names').scrollIntoView({behavior:'instant'})`); await delay(500);
+      const captureSection=async (label) => {
+        const shot=await send('Page.captureScreenshot',{format:'png'});
+        fs.writeFileSync(path.join(root,`test-results/stage3d-${label}-${width}.png`),Buffer.from(shot.data,'base64'));
+      };
+      await captureSection('alumni');
+      assert(await evaluate(`!document.querySelector('#directoryTools').hidden`));
+      await evaluate(`document.querySelector('#alumniSearch').focus()`);
+      await send('Input.insertText',{text:'  pAnGgAbEaN  '});
+      assert.equal(await evaluate(`document.querySelectorAll('#namesGrid .name-item:not([hidden])').length`),3);
+      assert(await evaluate(`document.activeElement.id==='alumniSearch' && document.querySelector('#alumniStatus').textContent==='3 dari 42 alumni'`));
+      await evaluate(`document.querySelector('#alumniSearch').value='zzzz';document.querySelector('#alumniSearch').dispatchEvent(new Event('input'))`);
+      assert(await evaluate(`!document.querySelector('#alumniEmpty').hidden && document.querySelectorAll('#namesGrid .name-item:not([hidden])').length===0`));
+      await evaluate(`document.querySelector('#alumniReset').focus()`);
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert(await evaluate(`document.activeElement.id==='alumniSearch' && document.querySelectorAll('#namesGrid .name-item:not([hidden])').length===42`));
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('#namesGrid .name-item__name')].map(el=>el.textContent)`),Array.from(data.names));
+      // Visit every lazy photograph, verify native framing and capture the album.
+      for(let photo=0;photo<6;photo++) {
+        await evaluate(`document.querySelectorAll('.gallery__item')[${photo}].scrollIntoView({behavior:'instant'})`); await delay(350);
+      }
+      assert(await evaluate(`[...document.querySelectorAll('.gallery__ph')].every(img=>getComputedStyle(img).objectFit==='contain' && Math.abs(img.getBoundingClientRect().width/img.getBoundingClientRect().height-Number(img.getAttribute('width'))/Number(img.getAttribute('height')))<0.02)`));
+      await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(500);
+      await captureSection('gallery');
+      const album=await evaluate(`(()=>{const r=document.querySelector('#gallery').getBoundingClientRect();return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height,scale:1}})()`);
+      const albumShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:album});
+      fs.writeFileSync(path.join(root,`test-results/stage3d-album-${width}.png`),Buffer.from(albumShot.data,'base64'));
+      assert(await evaluate(`document.documentElement.scrollWidth<=innerWidth`));
+      await evaluate(`document.querySelector('.gallery__open').focus({preventScroll:true})`);
+      const beforeModal=await evaluate('scrollY');
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      await delay(500);
+      assert(await evaluate(`document.querySelector('.memory-viewer').open && document.activeElement.classList.contains('memory-viewer__close') && document.body.style.overflow==='hidden'`));
+      await captureSection('lightbox');
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8});
+      assert(await evaluate(`document.activeElement.classList.contains('memory-viewer__next')`));
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab'});
+      assert(await evaluate(`document.activeElement.classList.contains('memory-viewer__close')`));
+      for(let photo=1;photo<=6;photo++) {
+        await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight'}); await delay(180);
+        assert.equal(await evaluate(`document.querySelector('#memoryPosition').textContent`),`${photo%6+1} dari 6`);
+        assert(await evaluate(`document.querySelector('.memory-viewer__stage img')?.naturalWidth>0`));
+      }
+      await evaluate(`document.querySelector('.memory-viewer__prev').click()`); await delay(200);
+      assert.equal(await evaluate(`document.querySelector('#memoryPosition').textContent`),'6 dari 6');
+      await evaluate(`document.querySelector('.memory-viewer__next').click()`); await delay(200);
+      if(width===390) {
+        const touch=await evaluate(`(()=>{const r=document.querySelector('.memory-viewer__stage').getBoundingClientRect();return {x:r.left+r.width*.8,y:r.top+r.height*.5}})()`);
+        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touch]});
+        await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:touch.x-100,y:touch.y}]});
+        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await delay(250);
+        assert.equal(await evaluate(`document.querySelector('#memoryPosition').textContent`),'2 dari 6');
+      }
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'}); await delay(100);
+      assert(await evaluate(`!document.querySelector('.memory-viewer').open && document.activeElement===document.querySelector('.gallery__open') && document.body.style.overflow===''`));
+      assert(Math.abs(await evaluate('scrollY')-beforeModal)<2,'Lightbox restores scroll: before='+beforeModal+', after='+await evaluate('scrollY'));
+      await evaluate(`document.querySelector('.gallery__open').click();document.querySelector('.memory-viewer__close').click()`); await delay(100);
+      assert(await evaluate(`!document.querySelector('.memory-viewer').open && document.body.style.overflow===''`));
+      await evaluate(`document.querySelector('#gallery').scrollIntoView({behavior:'instant'})`); await delay(500);
       assert(await evaluate(`document.querySelector('.nav__links a[href="#gallery"]').getAttribute('aria-current')==='location'`));
       assert(await evaluate(`document.querySelectorAll('#gallery img').length===6 && [...document.querySelectorAll('#gallery img')].every(i=>i.complete && i.naturalWidth>0 && i.alt.length>0)`));
       assert(await evaluate(`parseFloat(document.querySelector('#timelineFill').style.getPropertyValue('--journey-progress'))>0 && parseFloat(document.querySelector('#scrollProgress').style.width)>0 && document.querySelector('#backToTop').classList.contains('is-visible')`));
@@ -113,8 +174,23 @@ const production = process.argv.includes('--production');
       assert(await evaluate(`document.querySelectorAll('[data-nav][aria-current]').length===0`));
       fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
       const shot=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(root,`test-results/stage3b-${production?'build':'dev'}-${width}.png`),Buffer.from(shot.data,'base64'));
-      console.log(`PASS ${width}px: layout, counters, FAQ, slider, menu`);
+      console.log(`PASS ${width}px: directory search/reset, album framing, lightbox keyboard/touch, layout and existing interactions`);
     }
+    // A failed original must leave close/navigation usable, without stale image races.
+    await send('Network.setCacheDisabled',{cacheDisabled:true});
+    const broken=await evaluate(`document.querySelectorAll('.gallery__open')[1].href`);
+    await send('Network.setBlockedURLs',{urls:['*fonts.googleapis.com*','*fonts.gstatic.com*','*google.com/maps*',broken]});
+    await evaluate(`document.querySelectorAll('.gallery__open')[1].click()`); await delay(300);
+    assert(await evaluate(`document.querySelector('.memory-viewer__loading').textContent.includes('belum dapat dimuat') && !document.querySelector('.memory-viewer__stage img')`));
+    await evaluate(`document.querySelector('.memory-viewer__next').click()`); await delay(300);
+    assert(await evaluate(`document.querySelector('.memory-viewer__stage img')?.naturalWidth>0`));
+    await evaluate(`document.querySelector('.memory-viewer__next').click();document.querySelector('.memory-viewer__next').click();document.querySelector('.memory-viewer__prev').click()`); await delay(300);
+    assert(await evaluate(`document.querySelector('.memory-viewer__stage img').src===document.querySelector('.memory-viewer__source').href`));
+    await evaluate(`document.querySelector('.memory-viewer__close').click()`); await delay(100);
+    assert(await evaluate(`document.body.style.overflow===''`));
+    await send('Network.setBlockedURLs',{urls:['*fonts.googleapis.com*','*fonts.gstatic.com*','*google.com/maps*']});
+    await send('Network.setCacheDisabled',{cacheDisabled:false});
+    console.log('PASS image failure recovery and rapid navigation');
     await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:120,y:180});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await delay(150);
@@ -125,7 +201,13 @@ const production = process.argv.includes('--production');
     await send('Page.navigate',{url}); await delay(600);
     assert(await evaluate(`document.querySelectorAll('#namesGrid .name-item').length===42 && document.querySelectorAll('#sebaranLegend .sebaran-pill').length===15 && getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && getComputedStyle(document.querySelector('#loader')).visibility==='hidden' && document.querySelector('.faq__answer').getBoundingClientRect().height>0 && document.body.style.overflow===''`));
     assert(await evaluate(`[...document.querySelectorAll('.timeline__item')].length===5 && [...document.querySelectorAll('.timeline__item')].every(e=>getComputedStyle(e).opacity==='1') && document.querySelectorAll('.journey-nav a').length===5`));
-    console.log('PASS JavaScript disabled: story, timeline, content, FAQ, loader, scroll');
+    assert(await evaluate(`document.querySelector('#directoryTools').hidden && document.querySelectorAll('.gallery__open[href]').length===6 && !document.querySelector('.memory-viewer')`));
+    for (const href of await evaluate(`[...document.querySelectorAll('.gallery__open')].map(a=>a.href)`)) {
+      const response=await fetch(href);
+      assert(response.ok && response.headers.get('content-type').startsWith('image/'),'No-JS original link: '+href);
+      await response.arrayBuffer();
+    }
+    console.log('PASS JavaScript disabled: directory, photo links, story, timeline, FAQ, loader, scroll');
     await send('Emulation.setScriptExecutionDisabled',{value:false});
     const injected=await send('Page.addScriptToEvaluateOnNewDocument',{source:`delete window.IntersectionObserver; window.addEventListener('load',e=>e.stopImmediatePropagation(),true);`});
     await send('Page.navigate',{url}); await delay(4000);
@@ -144,7 +226,10 @@ const production = process.argv.includes('--production');
     await send('Page.navigate',{url}); await delay(6500);
     assert(await evaluate(`getComputedStyle(document.querySelector('.reveal-up')).opacity==='1' && !document.querySelector('#voicesTrack').style.transform && document.querySelector('[data-count="42"]').textContent==='42'`));
     assert(await evaluate(`getComputedStyle(document.querySelector('#timelineFill')).transitionDuration.split(',').every(t=>parseFloat(t)<0.01)`));
-    console.log('PASS reduced motion: timeline, reveal, counters, autoplay');
+    await evaluate(`document.querySelector('.gallery__open').click()`); await delay(250);
+    assert(await evaluate(`getComputedStyle(document.querySelector('.memory-viewer')).animationName==='none' && getComputedStyle(document.querySelector('.memory-viewer__stage img')).animationName==='none'`));
+    await evaluate(`document.querySelector('.memory-viewer__close').click()`);
+    console.log('PASS reduced motion: lightbox, timeline, reveal, counters, autoplay');
     assert.deepEqual(errors,[]); console.log('PASS no JavaScript exceptions');
   } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
 })().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});

@@ -1,6 +1,6 @@
 # Conqueror Generation
 
-Website alumni dengan Vite + Vanilla TypeScript. Tahap 3B memperbarui fondasi visual, navbar dan hero; section lain mempertahankan desain serta kontennya. Tidak menggunakan React atau framework UI.
+Website alumni dengan Vite + Vanilla TypeScript. Tahap 3B memperbarui navbar/hero, Tahap 3C About/timeline, dan Tahap 3D direktori alumni serta galeri dokumentasi. Tidak menggunakan React atau framework UI.
 
 ## Menjalankan
 
@@ -35,7 +35,8 @@ src/
   features/
     navigation.ts          Menu mobile, fokus, anchor, nav aktif
     animations.ts          Custom cursor dan reveal
-    alumni.ts              Jumlah dan dinding nama
+    alumni.ts              Jumlah, daftar asli, pencarian langsung
+    gallery.ts             Dialog foto, keyboard, swipe dan error fallback
     locations.ts           Diagram SVG serta legenda wilayah
     timeline.ts            Progress timeline
     scroll.ts              Scroll progress, parallax, navbar, back-to-top
@@ -44,7 +45,8 @@ src/
     faq.ts                 Accordion dan status aksesibilitas
     testimonials.ts        Slider dan kontrol autoplay
     footer.ts              Tahun footer
-  styles/gallery.css       Styling galeri yang dipisahkan tanpa perubahan
+  styles/gallery.css       Styling galeri lama (baseline)
+  styles/yearbook.css      Direktori dan album Tahap 3D
 tests/
   invariants.mjs           Membandingkan konten/data/aset dengan checkpoint
   browser.cjs              Regresi Chrome pada dev atau build
@@ -54,7 +56,7 @@ package.json
 package-lock.json
 ```
 
-Galeri tetap memakai HTML, lazy-loading gambar native, hover CSS, dan reveal bersama. Tidak ditambahkan modul TypeScript kosong atau lightbox baru. Ketika mengubah data alumni kelak, perbarui fallback HTML; `npm test` mendeteksi perbedaannya.
+Galeri memakai HTML sebagai fallback tautan foto asli, lazy loading native, dan dialog TypeScript. Plugin kecil di vite.config.ts menyelaraskan href foto dengan URL gambar hasil build, sehingga tautan tanpa JavaScript juga berfungsi. Ketika mengubah data alumni kelak, perbarui fallback HTML; `npm test` mendeteksi perbedaannya.
 
 ## Pengujian browser
 
@@ -75,7 +77,7 @@ Font Google dan Google Maps diblokir pada tes agar hasil tidak bergantung jaring
 - Checkpoint sebelum migrasi: `7ff4068` (Tahap 1 lengkap).
 - `STAGE1_REPORT.md` adalah catatan historis; perintah pengujian terkini ada di README ini.
 - Ketidaksesuaian email Gmail vs `mailto:` domain pesantren belum diubah dan tetap menunggu verifikasi pemilik.
-- Tahap 3B tersimpan pada checkpoint `656a905`. Tahap 3C selesai; lihat `STAGE3C_REPORT.md`. Tahap 3D menunggu persetujuan. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
+- Tahap 3B tersimpan pada checkpoint `656a905`. Tahap 3C tersimpan pada checkpoint `35010b4`. Tahap 3D selesai; lihat `STAGE3D_REPORT.md`. Tahap 3E menunggu evaluasi. Arah **A Living Digital Yearbook** tercatat di `DESIGN_DIRECTION.md`.
 
 ## Fondasi visual Tahap 3B
 
@@ -94,3 +96,11 @@ Referensi konfigurasi: [Vite](https://vite.dev/guide/) dan [TypeScript strict](h
 ## About dan Journey Tahap 3C
 
 `src/styles/story.css` mengatur komposisi About dan timeline saja. `src/features/timeline.ts` memperbarui progress dan milestone aktif melalui scroll scheduler yang sudah ada. Narasi dan tautan milestone tetap tersedia tanpa JavaScript. Screenshot: `test-results/stage3c-{about,timeline,journey-graduation}-{320,390,768,1440}.png`.
+
+## Direktori dan album Tahap 3D
+
+Pencarian menyaring 42 nama dalam urutan sumber, tanpa mengubah nomor atau data. Kontrol hanya muncul ketika enhancement siap. Galeri menampilkan enam foto utuh dengan caption asli; lightbox mendukung tombol sebelumnya/berikutnya, panah keyboard, Escape, fokus kembali, dan swipe satu jari. Tanpa JavaScript, tautan membuka foto asli.
+
+Turunan 480/768 px dibuat terpisah (tanpa crop) dengan `node scripts/prepare-gallery.mjs`; asal, dimensi, dan ukuran tercatat di `assets/optimized/gallery/manifest.json`. Desktop dan lightbox memakai foto asli. Tidak ada dependency baru.
+
+Screenshot: `test-results/stage3d-{alumni,gallery,lightbox}-{320,390,768,1440}.png`. Tes meliputi pencarian, empty state/reset, seluruh foto, keyboard, sentuh teremulasi, error gambar, reduced motion, dan fallback tanpa JavaScript.
