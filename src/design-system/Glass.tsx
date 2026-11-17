@@ -14,3 +14,8 @@ export function GlassButton({ children, variant = 'primary', className = '', ...
   return <m.button type="button" className={`${styles.button} ${variant === 'secondary' ? styles.secondary : ''} ${className}`}
     whileTap={reduced ? undefined : { scale: 0.98 }} {...props}>{children}</m.button>;
 }
+
+export function GlassLink({ children, className = '', ...props }: HTMLMotionProps<'a'>) {
+  const reduced = useReducedMotion();
+  return <m.a className={`${styles.button} ${className}`} whileTap={reduced ? undefined : { scale: 0.98 }} {...props}>{children}</m.a>;
+}

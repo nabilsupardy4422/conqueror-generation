@@ -1,11 +1,11 @@
-.panel{background:var(--glass-surface);border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);border-radius:var(--glass-radius);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));padding:32px;min-width:0;color:var(--glass-ivory)}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 22px;border:1px solid var(--glass-gold);border-radius:var(--glass-control-radius);background:var(--glass-gold);color:var(--glass-navy);font:600 14px/1.5 var(--font-ui);cursor:pointer;transition:background 160ms,border-color 160ms}
-.button:hover{background:var(--glass-ivory);border-color:var(--glass-ivory)}
-.button[aria-pressed=true]{background:var(--glass-honey);border-color:var(--glass-honey)}
-.button:disabled{cursor:not-allowed;opacity:.55}
-.button:focus-visible{outline:2px solid var(--glass-ivory);outline-offset:5px}
-.secondary{background:transparent;border-color:var(--glass-muted);color:var(--glass-ivory)}
-.secondary:hover{background:var(--glass-midnight);border-color:var(--glass-gold)}
-@media(max-width:620px){.panel{padding:24px}}
-@media(prefers-reduced-motion:reduce){.button{transition:none}}
-@media(forced-colors:active){.panel{backdrop-filter:none;box-shadow:none}.button{border:1px solid ButtonText}}
+﻿.panel{position:relative;isolation:isolate;background:linear-gradient(125deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 40%,rgba(233,185,73,.055)),var(--glass-surface);border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);border-radius:var(--glass-radius);box-shadow:var(--glass-shadow);backdrop-filter:blur(var(--glass-blur)) saturate(1.2);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.2);padding:28px;min-width:0;color:var(--glass-ivory);transition:border-color 240ms,box-shadow 240ms}
+.panel::before{content:'';pointer-events:none;position:absolute;inset:5px;border:1px solid rgba(255,255,255,.09);border-bottom-color:transparent;border-right-color:transparent;border-radius:calc(var(--glass-radius) - 5px)}
+.panel:hover{border-color:rgba(242,203,112,.65);box-shadow:0 28px 70px rgba(0,5,15,.36),inset 0 1px 0 rgba(255,255,255,.42)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:52px;padding:14px 22px;border:1px solid rgba(255,231,164,.75);border-radius:var(--glass-control-radius);background:linear-gradient(115deg,var(--glass-honey),var(--glass-gold));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(4,10,20,.14);color:#091426;font:600 14px/1.5 var(--font-ui);cursor:pointer;text-decoration:none;transition:background 160ms,border-color 160ms,box-shadow 160ms}
+.button:hover{background:var(--glass-honey);box-shadow:inset 0 1px 0 white,0 10px 30px rgba(0,0,0,.25)}
+.button[aria-pressed=true]{background:var(--glass-honey)}.button:disabled{cursor:not-allowed;opacity:.55}.button:focus-visible{outline:2px solid var(--glass-ivory);outline-offset:5px}
+.secondary{background:transparent;border-color:var(--glass-muted);color:var(--glass-ivory)}.secondary:hover{background:var(--glass-midnight);border-color:var(--glass-gold)}
+@media(max-width:700px){.panel{padding:22px}.button{font-size:14px;padding:12px 18px;gap:20px}}
+@media(prefers-reduced-motion:reduce){.button,.panel{transition:none}}
+@media(prefers-reduced-transparency:reduce){.panel{background:var(--glass-midnight);backdrop-filter:none;-webkit-backdrop-filter:none}.panel::before{display:none}}
+@media(forced-colors:active){.panel{backdrop-filter:none;box-shadow:none;background:Canvas}.button{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}

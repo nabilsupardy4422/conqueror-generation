@@ -149,3 +149,10 @@ node tests/firefox.cjs
 `test:glass` memeriksa hasil production; `node tests/glass.cjs` memeriksa server dev. Screenshot G1: `test-results/g1-glass-full-{320,390,768,1024,1440}.png` serta `g1-existing-{width}.png`. Website HTML dan stylesheet existing dibandingkan persis dengan checkpoint, selain tes integritas data/foto dan interaksi yang sudah tersedia.
 
 G1 memakai satu React island, bukan klaim migrasi penuh seluruh section. React runtime menambah JavaScript; Motion features hanya diperlukan oleh specimen saat ini. G2 belum dimulai dan belum ada deployment.
+
+
+### Revisi visual G1 ? Cinematic Editorial Glass
+Buka /glass-lab.html untuk komposisi editorial dengan foto asli, navbar glass,
+pemilih tiga dokumentasi, dan panel identitas interaktif. Website original tetap
+terpisah. Laporan terbaru: G1_VISUAL_REVISION_REPORT.md.
+Screenshot revisi: test-results/g1-revision-full-{390,1440}.png.

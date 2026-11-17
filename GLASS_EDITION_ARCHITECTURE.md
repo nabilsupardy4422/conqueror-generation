@@ -87,3 +87,20 @@ Content duplication, lost listener cleanup, two controllers on one DOM region, f
 Email mismatch and relative Open Graph URL remain unresolved Stage 3E issues. No geographic coordinates, new alumni details or external service credentials are invented.
 
 References: [React createRoot and incremental roots](https://react.dev/reference/react-dom/client/createRoot), [Motion LazyMotion](https://motion.dev/docs/react-lazy-motion), [MotionConfig reduced-motion policy](https://motion.dev/docs/react-motion-config).
+
+## G1 cinematic revision (17 November 2026)
+
+The approved revision request supersedes the initial specimen description above.
+The isolated /glass-lab.html now presents a cinematic editorial composition:
+original photography, editorial heading, transparent navigation and floating identity
+panel. It remains a G1 review prototype, not a G2 migration of the original site.
+
+Current tokens: navy #091426, midnight #10213A, gold #E9B949,
+honey #F2CB70, ivory #F6F1E7, soft white #F8F8F4.
+Glass opacity is 42% with backdrop support (94% fallback); panel blur is
+24px desktop / 16px mobile. Reduced transparency uses solid midnight.
+GlassLink adds a semantic anchor with Motion tap feedback.
+Photo tabs use roving focus and arrow/Home/End keys; image preloading keeps the
+previous image visible during loading or failure. Only the decorative background
+moves with desktop pointers; photographs remain fully contained and unchanged.
+See G1_VISUAL_REVISION_REPORT.md for current verification and screenshots.

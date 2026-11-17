@@ -56,21 +56,34 @@ const production = process.argv.includes('--production');
       assert(await evaluate(`document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('h1').length===1`));
       assert(await evaluate(`document.querySelector('meta[name="robots"]').content==='noindex,nofollow'`));
       assert(await evaluate(`[...document.querySelectorAll('main img')].every(i=>i.complete && i.naturalWidth>0 && Math.abs(i.width/i.height-i.naturalWidth/i.naturalHeight)<0.02)`));
-      await evaluate(`document.querySelector('button').focus()`);
-      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
-      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-      assert(await evaluate(`document.querySelector('button').getAttribute('aria-pressed')==='true'`));
-      assert(await evaluate(`parseFloat(getComputedStyle(document.querySelector('button')).outlineWidth)>=2`));
-      await evaluate(`document.querySelectorAll('button')[1].click()`);
-      assert(await evaluate(`document.querySelector('button').getAttribute('aria-pressed')==='false'`));
+
+      await evaluate("document.querySelector('[role=tab]').focus()");
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+      await delay(600);
+      assert(await evaluate("document.querySelector('#memory-tab-1').getAttribute('aria-selected')==='true'"));
+      assert(await evaluate("parseFloat(getComputedStyle(document.activeElement).outlineWidth)>=2"));
+      await evaluate("document.querySelector('#memory-tab-2').click()");
+      await delay(600);
+      assert(await evaluate("[...document.querySelectorAll('main img')].every(i=>i.complete && i.naturalWidth>0 && getComputedStyle(i).objectFit==='contain')"));
+      await evaluate("document.querySelectorAll('[aria-pressed]')[1].click()");
+      assert(await evaluate("document.querySelectorAll('[aria-pressed]')[1].getAttribute('aria-pressed')==='true'"));
+      await evaluate(`document.querySelector('[aria-label="Foto sebelumnya"]').click()`);
+      await delay(600);
+      assert(await evaluate("document.querySelector('#memory-tab-1').getAttribute('aria-selected')==='true'"));
+      await evaluate(`document.querySelector('[aria-label="Foto berikutnya"]').click()`);
+      await delay(600);
+      assert(await evaluate("document.querySelector('#memory-tab-2').getAttribute('aria-selected')==='true'"));
+      await evaluate("document.querySelector('#memory-tab-0').click();document.querySelector('[aria-pressed]').click()");
+      await delay(600);
+      assert(await evaluate(`document.querySelector('figure img').getBoundingClientRect().bottom < document.querySelector('[aria-label="Identitas angkatan"]').getBoundingClientRect().top`));
       await evaluate(`document.activeElement.blur();scrollTo({top:0,behavior:'instant'})`);
       const shot=await send('Page.captureScreenshot',{format:'png'});
-      fs.writeFileSync(path.join(root,`test-results/g1-glass-${width}.png`),Buffer.from(shot.data,'base64'));
-      // Full preview is short; capture all tokens and controls as a review artifact.
+      fs.writeFileSync(path.join(root,`test-results/g1-revision-${width}.png`),Buffer.from(shot.data,'base64'));
+      // Capture the full composition, including content below the mobile fold.
       const metrics=await send('Page.getLayoutMetrics');
       const full=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:metrics.cssContentSize.width,height:metrics.cssContentSize.height,scale:1}});
-      fs.writeFileSync(path.join(root,`test-results/g1-glass-full-${width}.png`),Buffer.from(full.data,'base64'));
-      console.log('PASS G1 '+width+'px: React FAQ, preview, original photo, focus, keyboard and pressed/reset states');
+      fs.writeFileSync(path.join(root,`test-results/g1-revision-full-${width}.png`),Buffer.from(full.data,'base64'));
+      console.log('PASS G1 '+width+'px: React FAQ, original photos, keyboard tabs, next photo, facts and unobstructed image');
     }
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'},{name:'prefers-reduced-transparency',value:'reduce'}]});
     await send('Page.navigate',{url:new URL('glass-lab.html',url).href});await delay(1200);
@@ -78,7 +91,7 @@ const production = process.argv.includes('--production');
     await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...button});await delay(150);
     assert(await evaluate(`getComputedStyle(document.querySelector('button')).transform==='none'`));
     await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...button});
-    assert(await evaluate(`getComputedStyle(document.querySelector('[aria-labelledby="sampleTitle"]')).backgroundColor==='rgb(16, 31, 54)'`));
+    assert(await evaluate(`getComputedStyle(document.querySelector('[aria-label="Identitas angkatan"]')).backgroundColor==='rgb(16, 33, 58)'`));
     await send('Emulation.setEmulatedMedia',{features:[]});
     await send('Network.setBlockedURLs',{urls:['*mount-*.js','*/src/app/mount.tsx*','*fonts.googleapis.com*','*fonts.gstatic.com*']});
     await send('Page.navigate',{url});await delay(1600);
@@ -89,3 +102,4 @@ const production = process.argv.includes('--production');
     assert.deepEqual(errors,[]);console.log('PASS no unexpected JavaScript exceptions');
   } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
 })().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});
+
