@@ -1,13 +1,17 @@
 @font-face{font-family:'Conqueror Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('../../../assets/fonts/amiri/Amiri-Arabic-Regular.woff2') format('woff2')}
-.surface{position:relative;isolation:isolate;padding:100px 24px 112px;background:#0b192c!important;border-top:1px solid #f2cb7033;border-radius:32px 32px 0 0;box-shadow:0 -16px 42px #0002}
+.surface{position:relative;isolation:isolate;padding:88px 24px 100px;background:linear-gradient(180deg,#091426,#102035 48%,#091426)!important;border:0;border-radius:0}
 .content{max-width:1320px;margin:auto;text-align:center;position:relative}
-.light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,#c6954244,transparent 65%);border-radius:inherit}
-.kicker{font:500 12px/1.7 var(--font-ui);letter-spacing:.2em;color:var(--glass-honey);margin:0 0 30px}
-.arabic{font:400 clamp(36px,5.6vw,82px)/2.1 'Conqueror Amiri','Amiri',serif;letter-spacing:normal;color:#f2cb70;margin:0 auto 30px;max-width:100%;padding:12px 0;text-shadow:0 1px 0 #b68a37,0 2px 0 #8e652b,0 3px 0 #634a25,0 8px 18px #0007;user-select:text}
+.light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,#c6954266,transparent 62%);border-radius:inherit}
+.kicker{font:500 12px/1.7 var(--font-ui);letter-spacing:.2em;color:var(--glass-honey);margin:0 0 22px}
+.arabic{font:400 clamp(36px,5.6vw,82px)/2.1 'Conqueror Amiri','Amiri',serif;letter-spacing:normal;color:#f2cb70;margin:0 auto 24px;max-width:100%;padding:12px 0;text-shadow:0 1px 0 #b68a37,0 2px 0 #8e652b,0 3px 0 #634a25,0 8px 18px #0007;user-select:text}
 @supports(background-clip:text){
- .arabic{background:linear-gradient(175deg,#fff1c2 15%,#f2cb70 45%,#e9b949 70%,#c89c46 95%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #b88d3a) drop-shadow(0 1px 0 #6b4c24) drop-shadow(0 5px 9px #0004);text-shadow:none}
+ .arabic{background:linear-gradient(178deg,#fff2c2 18%,#f8d985 43%,#c9963d 54%,#efd078 68%,#b58635 88%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #d2ab59) drop-shadow(0 1px 0 #8b652d) drop-shadow(0 1px 0 #47351e) drop-shadow(0 6px 10px #0005);text-shadow:none}
 }
 .translation{max-width:52ch;margin:0 auto;color:var(--glass-ivory);font:400 clamp(18px,1.8vw,25px)/1.7 var(--font-editorial);text-wrap:balance}
 .source{margin:22px 0 0;color:var(--glass-honey);font:500 12px/1.8 var(--font-ui);letter-spacing:.13em}
-@media(max-width:700px){.surface{padding:66px 22px 80px;border-radius:22px 22px 0 0}.arabic{font-size:clamp(36px,9.6vw,56px);line-height:2.15;margin-bottom:22px}.kicker{margin-bottom:18px;font-size:11px}.source{font-size:11px}.translation{font-size:19px}}
+@media(max-width:700px){.surface{padding:56px 22px 72px;border-radius:0}.arabic{font-size:clamp(36px,9.6vw,56px);line-height:2.15;margin-bottom:22px}.kicker{margin-bottom:16px;font-size:12px;letter-spacing:.16em}.source{font-size:12px;letter-spacing:.1em}.translation{font-size:19px}}
 @media(forced-colors:active){.arabic{background:none;color:CanvasText;filter:none;text-shadow:none}.surface{background:Canvas!important}.light{display:none}}
+
+/* Feather only the reserved background space above the verse. */
+.surface::before{content:'';position:absolute;left:0;right:0;top:-32px;height:32px;background:linear-gradient(transparent,#091426);pointer-events:none}
+@media(forced-colors:active){.surface::before{display:none}}

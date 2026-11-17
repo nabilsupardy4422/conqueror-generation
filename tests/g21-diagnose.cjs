@@ -43,6 +43,7 @@ const production = process.argv.includes('--production');
 
 
     const url=server.resolvedUrls.local[0];
+    const capturePrefix=process.argv.includes('--g22')?'g22':'g21';
     const measurements=[];
     for(const width of [390,1440,1920]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
@@ -58,7 +59,7 @@ const production = process.argv.includes('--production');
         else await evaluate("document.querySelector('#hamasah').scrollIntoView({behavior:'instant',block:'center'})");
         await delay(1200);
         const shot=await send('Page.captureScreenshot',{format:'png'});
-        fs.writeFileSync(path.join(root,'test-results/g21-'+section+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+        fs.writeFileSync(path.join(root,'test-results/'+capturePrefix+'-'+section+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
       }
     }
     fs.writeFileSync(path.join(root,'test-results/g21-width-diagnostic-current.json'),JSON.stringify(measurements,null,2));
