@@ -33,6 +33,11 @@ async function init(): Promise<void> {
     mountMemories(); memoriesMounted = true;
   } catch { /* Original distribution and gallery remain usable. */ }
   if (!memoriesMounted) initLocations();
+  let closingMounted = false;
+  try {
+    const { mountClosing } = await import('./app/closing.tsx');
+    mountClosing(); closingMounted = true;
+  } catch { /* Existing contacts and footer remain visible. */ }
   if (!openingMounted) initNavigation(reducedMotion);
   initAnimations(reducedMotion);
   initCounters(reducedMotion);
@@ -45,7 +50,7 @@ async function init(): Promise<void> {
     try { mountFaq(); } catch { initFaq(); }
   }).catch(() => { /* The vanilla controller remains active if the chunk fails. */ });
   initTestimonials(reducedMotion);
-  initFooter();
+  if (!closingMounted) initFooter();
   if (!memoriesMounted) initGallery(reducedMotion);
 }
 

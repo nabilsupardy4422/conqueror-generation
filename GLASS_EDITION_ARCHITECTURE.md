@@ -146,3 +146,25 @@ root horizontal overflow to remain visible for diagnosis; local decorative
 clipping remains inside the hero scene. Backgrounds are full width and inner
 content stays constrained. Reduced motion removes negative overlap margins.
 See STAGE_G2_1_REPORT.md for exact thresholds, width measurements and validation.
+## Stage G5 — FAQ, Contact, lokasi dan penutup
+
+FAQ kini mengambil kepemilikan seluruh `#faq` untuk komposisi editorial, tetap
+membaca empat pertanyaan/jawaban asli. Handoff vanilla dan WeakMap root tetap
+berlaku. Jawaban memakai Motion height, `aria-expanded`, `aria-controls`, region,
+`aria-hidden` dan `inert`; Arrow Up/Down, Home/End melengkapi Enter/Space native.
+
+`mountClosing()` membaca contact/footer dari HTML asli, memvalidasi konten lalu
+memasang dua React roots. Snapshot dikembalikan ketika mount gagal sinkron.
+`initFooter()` hanya dipanggil jika handoff gagal. Tidak ada listener document,
+RAF, interval atau dependency baru di G5. Timer peta dibersihkan oleh effect.
+
+Peta memakai URL embed asli, dimuat atas permintaan setelah React mengambil alih.
+Alamat/tautan arah tersedia pada state idle, loading, frame dan unavailable.
+Event iframe load hanya berarti frame selesai memuat, bukan bukti layanan Google
+berhasil. Timeout 10 detik, retry, dan kontrol “Peta tidak tampil?” melengkapi
+fallback karena kegagalan cross-origin tidak selalu memicu onError. Reveal lokasi
+hanya aktif jika IntersectionObserver tersedia, dan menghormati reduced motion.
+
+Email asli yang berbeda antara teks dan mailto tetap disimpan sebagai informasi,
+tetapi G5 menampilkan status verifikasi tanpa mailto aktif. HTML fallback historis
+tidak ditulis ulang. Detail, bukti visual dan keterbatasan: STAGE_G5_REPORT.md.

@@ -203,3 +203,16 @@ Validasi: npm run typecheck, npm run build, npm test, npm run test:g4,
 npm run test:browser -- --production, npm run test:g3, npm run test:g21.
 Laporan: STAGE_G4_REPORT.md. Screenshot: test-results/g4-*.png.
 Tidak ada dependency tambahan, G5 atau deployment.
+
+## Stage G5
+
+FAQ, Contact, lokasi pesantren dan footer kini mengikuti komposisi editorial navy–gold.
+Konten tetap berasal dari HTML asli; email yang belum terverifikasi ditampilkan
+sebagai status, bukan tautan kirim. Google Maps dimuat saat diminta dan mempunyai
+loading, timeout, retry serta fallback yang tetap menyediakan petunjuk arah.
+
+Validasi: `npm run typecheck`, `npm run build`, `npm test`, `npm run test:g5`,
+`npm run test:browser -- --production`. Pemeriksaan peta online opsional:
+`node tests/g5-map-live.cjs --production` (screenshot harus ditinjau langsung).
+Laporan: `STAGE_G5_REPORT.md`. Screenshot: `test-results/g5-*.png`.
+G6 dan deployment belum dilakukan.
