@@ -1,4 +1,4 @@
-﻿// Uses installed Chrome and Node >= 22; no packages required.
+// Uses installed Chrome and Node >= 22; no packages required.
 const {spawn} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -45,7 +45,3 @@ const production = process.argv.includes('--production');
     await require('./g4-checks.cjs')({url:server.resolvedUrls.local[0],send,evaluate,delay,errors,consoleErrors,html,root});
   } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
 })().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});
-
-
-
-

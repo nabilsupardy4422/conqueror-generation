@@ -1,4 +1,4 @@
-﻿const assert=require('node:assert/strict');
+const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {ALUMNI_CITIES:cities}=require('../src/data/alumni.ts');
@@ -85,9 +85,3 @@ module.exports=async({url,send,evaluate,delay,errors,consoleErrors,html,root})=>
   await click('.gallery__open');assert(await evaluate("document.querySelector('.memory-viewer').open"));await key('Escape','Escape',27);
   console.log('PASS original failure/recovery, rapid image navigation, reduced motion and failed memories chunk fallback');
 };
-
-
-
-
-
-

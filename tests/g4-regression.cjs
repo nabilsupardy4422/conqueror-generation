@@ -233,4 +233,3 @@ const production = process.argv.includes('--production');
     assert.deepEqual(errors,[]); console.log('PASS no JavaScript exceptions');
   } finally { ws?.close(); chrome.kill(); if(production) await new Promise(r=>server.httpServer.close(r)); else await server.close(); }
 })().catch(async e=>{console.error(e);process.exitCode=1;if(server){if(production) server.httpServer.close(); else await server.close();}});
-
