@@ -27,7 +27,12 @@ async function init(): Promise<void> {
     yearbookMounted = true;
   } catch { /* Static yearbook and vanilla controllers remain available. */ }
   if (yearbookMounted) syncAlumniCounts(); else initAlumni();
-  initLocations();
+  let memoriesMounted = false;
+  try {
+    const { mountMemories } = await import('./app/memories.tsx');
+    mountMemories(); memoriesMounted = true;
+  } catch { /* Original distribution and gallery remain usable. */ }
+  if (!memoriesMounted) initLocations();
   if (!openingMounted) initNavigation(reducedMotion);
   initAnimations(reducedMotion);
   initCounters(reducedMotion);
@@ -41,7 +46,7 @@ async function init(): Promise<void> {
   }).catch(() => { /* The vanilla controller remains active if the chunk fails. */ });
   initTestimonials(reducedMotion);
   initFooter();
-  initGallery(reducedMotion);
+  if (!memoriesMounted) initGallery(reducedMotion);
 }
 
 if (document.readyState === 'loading') {

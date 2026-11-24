@@ -191,3 +191,15 @@ sentuhan, reduced motion dan fallback. npm run test:browser -- --production
 memeriksa regresi fitur existing. Laporan: STAGE_G3_REPORT.md.
 Screenshot: test-results/g3-{timeline,graduation,directory,search}-{width}.png.
 G3 menunggu evaluasi visual; G4 dan deployment belum dilakukan.
+
+## Stage G4
+
+Sebaran alumni dan galeri sekarang memakai React islands terpisah, dengan data
+wilayah dari ALUMNI_CITIES dan metadata foto dari HTML asli. Distribusi ditampilkan
+sebagai visualisasi konseptual tanpa koordinat GPS. Galeri memiliki pemilih foto
+utama, arsip editorial dan dialog foto dengan keyboard/touch serta fallback error.
+
+Validasi: npm run typecheck, npm run build, npm test, npm run test:g4,
+npm run test:browser -- --production, npm run test:g3, npm run test:g21.
+Laporan: STAGE_G4_REPORT.md. Screenshot: test-results/g4-*.png.
+Tidak ada dependency tambahan, G5 atau deployment.
