@@ -178,3 +178,16 @@ background. Root yang berhasil dimigrasi tidak lagi memakai overflow-x hidden.
 Validasi: npm run test:g21, npm run test:g2, npm run test:browser -- --production.
 Laporan: STAGE_G2_1_REPORT.md. Screenshot terbaru: test-results/g21-*.png.
 Stage G3 belum dimulai; tidak ada deployment.
+
+## Stage G3
+
+Timeline dan Directory kini memakai React + TypeScript + Motion. Lima milestone
+bersumber dari HTML asli; 42 nama tetap dari src/data/alumni.ts. Controller vanilla
+untuk dua section tersebut hanya berjalan ketika adapter React gagal. HTML asli
+masih menyediakan seluruh konten ketika JavaScript dinonaktifkan.
+
+Jalankan npm run test:g3 untuk scroll progress, milestone, search, keyboard,
+sentuhan, reduced motion dan fallback. npm run test:browser -- --production
+memeriksa regresi fitur existing. Laporan: STAGE_G3_REPORT.md.
+Screenshot: test-results/g3-{timeline,graduation,directory,search}-{width}.png.
+G3 menunggu evaluasi visual; G4 dan deployment belum dilakukan.

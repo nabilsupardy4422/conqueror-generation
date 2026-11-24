@@ -1,5 +1,5 @@
 import { initLoader } from './features/loader.ts';
-import { initAlumni } from './features/alumni.ts';
+import { initAlumni, syncAlumniCounts } from './features/alumni.ts';
 import { initLocations } from './features/locations.ts';
 import { initNavigation } from './features/navigation.ts';
 import { initAnimations } from './features/animations.ts';
@@ -20,14 +20,20 @@ async function init(): Promise<void> {
     mountOpening();
     openingMounted = true;
   } catch { /* Static opening and vanilla navigation remain usable. */ }
-  initAlumni();
+  let yearbookMounted = false;
+  try {
+    const { mountYearbook } = await import('./app/yearbook.tsx');
+    mountYearbook();
+    yearbookMounted = true;
+  } catch { /* Static yearbook and vanilla controllers remain available. */ }
+  if (yearbookMounted) syncAlumniCounts(); else initAlumni();
   initLocations();
   if (!openingMounted) initNavigation(reducedMotion);
   initAnimations(reducedMotion);
   initCounters(reducedMotion);
-  initScroll(reducedMotion, initTimeline());
-  // React owns only the FAQ island in G1. Keep the static HTML and vanilla
-  // enhancement available if this optional chunk cannot be loaded.
+  initScroll(reducedMotion, yearbookMounted ? () => {} : initTimeline());
+  // FAQ has its own handoff. Keep its vanilla enhancement available if
+  // this optional chunk cannot be loaded.
   const disposeFaq = initFaq();
   void import('./app/mount.tsx').then(({ mountFaq }) => {
     disposeFaq();

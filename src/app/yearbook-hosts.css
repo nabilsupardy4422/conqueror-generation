@@ -1,0 +1,4 @@
+﻿#timeline.g3-host,#names.g3-host{display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:0;background:none;overflow:visible;scroll-margin-top:20px}
+#timeline.g3-host::before,#timeline.g3-host::after,#names.g3-host::before,#names.g3-host::after{content:none}
+.g3-host [data-milestone]{scroll-margin-top:30px}
+#timeline.g3-host #journey-2019{padding-left:0;border-top:0}
