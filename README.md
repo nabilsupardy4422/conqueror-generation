@@ -216,3 +216,15 @@ Validasi: `npm run typecheck`, `npm run build`, `npm test`, `npm run test:g5`,
 `node tests/g5-map-live.cjs --production` (screenshot harus ditinjau langsung).
 Laporan: `STAGE_G5_REPORT.md`. Screenshot: `test-results/g5-*.png`.
 G6 dan deployment belum dilakukan.
+
+## Stage G6 — final audit
+
+Desain G1–G5 dipertahankan. Polish terbatas pada back-to-top yang tidak menutupi
+konten mobile/tablet, pemulihan fokus, safe area, frame luar peta, penonaktifan
+mailto fallback yang belum diverifikasi, dan recompress logo dengan piksel identik.
+
+Validasi: `npm run build`, `npm test`, `npm run test:g6`, `npm run test:g6:a11y`,
+`npm run test:g6:screenshots`, `npm run test:browser -- --production`,
+`npm run test:g5`. `test:quality` sekarang memakai audit G6.
+Laporan: `STAGE_G6_FINAL_REPORT.md`. Full-page: `test-results/g6-full-{390,1440}.png`.
+Angka performa merupakan pengukuran lokal, bukan CWV lapangan. Belum deployment.

@@ -1,3 +1,4 @@
+import './styles/final-polish.css';
 import { initLoader } from './features/loader.ts';
 import { initAlumni, syncAlumniCounts } from './features/alumni.ts';
 import { initLocations } from './features/locations.ts';

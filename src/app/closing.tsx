@@ -18,7 +18,7 @@ export function mountClosing():void {
   const logo=footer.querySelector<HTMLImageElement>('.footer__brand-mark');
   if(!email||!social||!frame||!logo)throw new Error('Incomplete closing source');
   const info:ContactContent={eyebrow:text(contact.querySelector('.eyebrow')),heading:contact.querySelector('h2')?.innerHTML??'',intro:text(contact.querySelector('.contact__text')),
-    email:text(email),emailTarget:email.href.replace(/^mailto:/,''),emailNote:text(contact.querySelector('.email-note')),
+    email:text(email),emailTarget:(email.dataset.unverifiedMailto??email.getAttribute('href')??'').replace(/^mailto:/,''),emailNote:text(contact.querySelector('.email-note')),
     location:text(contact.querySelector('.contact__list li:nth-child(2)>span:last-child')),reunion:text(contact.querySelector('.contact__list li:nth-child(3)>span:last-child')),
     social:{href:social.href,label:'@'+new URL(social.href).pathname.split('/').filter(Boolean).join('/')},mapSrc:frame.src,mapTitle:frame.title,
     mapLink:contact.querySelector<HTMLAnchorElement>('.contact__map-link')?.href??'',place:text(contact.querySelector('.contact__map-card-title')),region:text(contact.querySelector('.contact__map-card small'))};

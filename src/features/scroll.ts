@@ -53,6 +53,11 @@ export function initScroll(reducedMotion: MediaQueryList, updateTimelineFill: ()
   window.addEventListener('resize', updateParallax);
 
   backToTop?.addEventListener('click', () => {
+    const destination = document.getElementById('hero');
+    if (destination) {
+      if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+    }
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
   window.addEventListener("resize", updateTimelineFill);

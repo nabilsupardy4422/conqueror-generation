@@ -27,7 +27,7 @@ for (const id of ids) assert.equal(textContent(section(html,id)),textContent(sec
 const footer = text => text.match(/<footer\b[\s\S]*?<\/footer>/)[0];
 assert.equal(textContent(footer(html)),textContent(footer(stage3d)),'Footer original text preserved');
 const contactLinks = text => [...text.matchAll(/href="((?:mailto:|https:\/\/www.instagram|https:\/\/www.google.com\/maps)[^"]*)"/g)].map(m=>m[1]);
-assert.deepEqual(contactLinks(html),contactLinks(stage3d),'Original contact destinations preserved');
+assert.deepEqual(contactLinks(html.replaceAll('data-unverified-mailto=', 'href=')),contactLinks(stage3d),'Original contact destinations preserved');
 const photos = text => [...section(text,'gallery').matchAll(/<img[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/g)].map(m=>[m[1],m[2]]).sort();
 assert.deepEqual(photos(html),photos(stage3d),'Six originals and alt text preserved');
 const subtitle = text => text.match(/<p class="hero__subtitle[^"]*"[^>]*>([\s\S]*?)<\/p>/)[1].trim();
@@ -42,8 +42,17 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const file of assets) assert.equal(hash(readFileSync(file)),hash(original(file)),file);
 console.log(`PASS: exact alumni data, HTML fallback, content, email, CSS and ${assets.length} original assets match checkpoint ${checkpoint}`);
 
-assert.equal(normalize(html), normalize(execFileSync('git',['show','7ca4e64:index.html'])), 'G1 preserves the complete Stage 3E HTML fallback');
+assert.equal((html.match(/data-unverified-mailto=/g)||[]).length,2);
+assert(!html.includes('href="mailto:'));
+assert.equal(normalize(html.replaceAll('data-unverified-mailto=', 'href=')), normalize(execFileSync('git',['show','7ca4e64:index.html'])), 'G1 preserves the complete Stage 3E HTML fallback');
 for (const file of ['src/styles/foundation.css','src/styles/opening.css','src/styles/story.css','src/styles/yearbook.css','src/styles/finishing.css']) {
   assert.equal(normalize(readFileSync(file)),normalize(execFileSync('git',['show',`7ca4e64:${file}`])),file+' preserved in G1');
 }
-console.log('PASS G1: complete existing page and styles unchanged');
+console.log('PASS G1: existing page preserved except two explicitly disabled unverified mailto attributes; styles unchanged');
+
+// G6 recompression must preserve every decoded pixel of the existing derivative.
+const sharp=(await import('sharp')).default;
+const logo='assets/optimized/logo-crest-full-620.webp';
+const baseline=execFileSync('git',['show','e1ef6da:'+logo],{maxBuffer:5*1024*1024});
+assert.equal(hash(await sharp(readFileSync(logo)).raw().toBuffer()),hash(await sharp(baseline).raw().toBuffer()));
+console.log('PASS G6: recompressed crest has identical decoded pixels');
