@@ -44,11 +44,11 @@ console.log(`PASS: exact alumni data, HTML fallback, content, email, CSS and ${a
 
 assert.equal((html.match(/data-unverified-mailto=/g)||[]).length,2);
 assert(!html.includes('href="mailto:'));
-assert.equal(normalize(html.replaceAll('data-unverified-mailto=', 'href=')), normalize(execFileSync('git',['show','7ca4e64:index.html'])), 'G1 preserves the complete Stage 3E HTML fallback');
+assert.equal(normalize(html.replaceAll('data-unverified-mailto=', 'href=').replaceAll('assets/optimized/angkatan-480.webp 480w, assets/optimized/angkatan-768.webp 768w" sizes=', 'assets/optimized/gallery/fotoangkatan-480.webp 480w, assets/optimized/gallery/fotoangkatan-768.webp 768w" sizes=')), normalize(execFileSync('git',['show','7ca4e64:index.html'])), 'G1 preserves the complete Stage 3E HTML fallback');
 for (const file of ['src/styles/foundation.css','src/styles/opening.css','src/styles/story.css','src/styles/yearbook.css','src/styles/finishing.css']) {
   assert.equal(normalize(readFileSync(file)),normalize(execFileSync('git',['show',`7ca4e64:${file}`])),file+' preserved in G1');
 }
-console.log('PASS G1: existing page preserved except two explicitly disabled unverified mailto attributes; styles unchanged');
+console.log('PASS G1: existing page preserved except disabled mailto attributes and G7 canonical srcset paths; styles unchanged');
 
 // G6 recompression must preserve every decoded pixel of the existing derivative.
 const sharp=(await import('sharp')).default;
@@ -56,3 +56,15 @@ const logo='assets/optimized/logo-crest-full-620.webp';
 const baseline=execFileSync('git',['show','e1ef6da:'+logo],{maxBuffer:5*1024*1024});
 assert.equal(hash(await sharp(readFileSync(logo)).raw().toBuffer()),hash(await sharp(baseline).raw().toBuffer()));
 console.log('PASS G6: recompressed crest has identical decoded pixels');
+
+// G7 canonical derivatives must be byte-identical to the removed gallery copies.
+for (const size of [480,768]) {
+  const canonical=`assets/optimized/angkatan-${size}.webp`;
+  const previous=execFileSync('git',['show',`e862f56:assets/optimized/gallery/fotoangkatan-${size}.webp`]);
+  assert.equal(hash(readFileSync(canonical)),hash(previous));
+}
+const galleryManifest=JSON.parse(readFileSync('assets/optimized/gallery/manifest.json','utf8'));
+for(const entry of galleryManifest) for(const variant of entry.variants) {
+  assert.equal(readFileSync(variant.path).length,variant.bytes,variant.path);
+}
+console.log('PASS G7: canonical images preserve bytes and all manifest assets exist');

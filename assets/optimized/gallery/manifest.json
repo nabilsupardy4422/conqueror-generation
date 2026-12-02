@@ -5,13 +5,13 @@
     "height": 546,
     "variants": [
       {
-        "path": "assets/optimized/gallery/fotoangkatan-480.webp",
+        "path": "assets/optimized/angkatan-480.webp",
         "width": 480,
         "height": 243,
         "bytes": 41786
       },
       {
-        "path": "assets/optimized/gallery/fotoangkatan-768.webp",
+        "path": "assets/optimized/angkatan-768.webp",
         "width": 768,
         "height": 388,
         "bytes": 87350

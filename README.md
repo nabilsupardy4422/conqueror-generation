@@ -228,3 +228,13 @@ Validasi: `npm run build`, `npm test`, `npm run test:g6`, `npm run test:g6:a11y`
 `npm run test:g5`. `test:quality` sekarang memakai audit G6.
 Laporan: `STAGE_G6_FINAL_REPORT.md`. Full-page: `test-results/g6-full-{390,1440}.png`.
 Angka performa merupakan pengukuran lokal, bukan CWV lapangan. Belum deployment.
+
+## Stage G7 — safe cleanup
+
+Dua duplikat foto angkatan WebP dikonsolidasikan ke path Hero dengan byte identik.
+Seluruh source/fallback, foto asli, logo, data, tests, laporan dan public licenses
+dipertahankan. Rincian dan kandidat manual: `STAGE_G7_CLEANUP_REPORT.md`.
+
+Audit ulang: `node scripts/audit-dependencies.mjs`.
+Verifikasi: `npm run build`, `npm test`, `npm run test:browser -- --production`,
+`node tests/g7-assets.cjs --production`. Tidak ada deployment.

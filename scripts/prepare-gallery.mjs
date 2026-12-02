@@ -10,7 +10,10 @@ for (const name of files) {
   const { width, height } = await sharp(source).metadata();
   const variants = [];
   for (const size of [480, 768]) {
-    const output = `assets/optimized/gallery/${name}-${size}.webp`;
+    // Reuse the identical Hero derivative instead of recreating a duplicate.
+    const output = name === 'fotoangkatan'
+      ? `assets/optimized/angkatan-${size}.webp`
+      : `assets/optimized/gallery/${name}-${size}.webp`;
     const info = await sharp(source).resize({ width: size, withoutEnlargement: true })
       .webp({ quality: 88 }).toFile(output);
     variants.push({ path: output, width: info.width, height: info.height, bytes: info.size });
