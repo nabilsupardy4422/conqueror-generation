@@ -1,0 +1,16 @@
+[
+  {
+    "source": "assets/logo-crest.png",
+    "output": "assets/optimized/logo-crest-560.webp",
+    "width": 560,
+    "height": 871,
+    "bytes": 701718
+  },
+  {
+    "source": "assets/logo-crest-full.png",
+    "output": "assets/optimized/logo-crest-full-620.webp",
+    "width": 620,
+    "height": 1102,
+    "bytes": 1271642
+  }
+]

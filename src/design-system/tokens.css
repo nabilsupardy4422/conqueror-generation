@@ -1,0 +1,15 @@
+﻿.glass-edition{
+ --glass-navy:#091426;--glass-midnight:#10213A;--glass-gold:#E9B949;
+ --glass-honey:#F2CB70;--glass-ivory:#F6F1E7;--glass-white:#F8F8F4;
+ --glass-muted:#D1D8E3;--glass-border:rgba(246,241,231,.27);--glass-highlight:rgba(255,250,235,.62);
+ --glass-surface:rgba(12,25,43,.94);--glass-blur:24px;
+ --glass-shadow:0 24px 64px rgba(0,5,15,.32),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(233,185,73,.1);
+ --glass-radius:18px;--glass-control-radius:6px;--glass-ease:cubic-bezier(.2,.7,.2,1);
+ --glass-space-1:4px;--glass-space-2:8px;--glass-space-3:12px;--glass-space-4:16px;
+ --glass-space-6:24px;--glass-space-8:32px;--glass-space-12:48px;--glass-space-16:64px;
+ color:var(--glass-ivory);background:var(--glass-navy);font-family:var(--font-ui);color-scheme:dark;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-edition{--glass-surface:rgba(10,22,39,.42)}}
+@media(max-width:700px){.glass-edition{--glass-blur:16px}}
+@media(prefers-reduced-transparency:reduce){.glass-edition{--glass-surface:var(--glass-midnight);--glass-blur:0px}}
+@media(forced-colors:active){.glass-edition{--glass-surface:Canvas;--glass-border:CanvasText;--glass-ivory:CanvasText;--glass-gold:Highlight;--glass-muted:CanvasText}}

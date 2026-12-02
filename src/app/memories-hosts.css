@@ -1,0 +1,2 @@
+#sebaran.g4-host,#gallery.g4-host{display:block;position:relative;width:100%;max-width:none;margin:0;padding:0;min-height:0;background:none;overflow:visible;scroll-margin-top:20px}
+#sebaran.g4-host::before,#sebaran.g4-host::after,#gallery.g4-host::before,#gallery.g4-host::after{content:none}

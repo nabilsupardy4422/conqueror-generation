@@ -1,0 +1,15 @@
+@font-face{font-family:'Yearbook Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url('../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Yearbook Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url('../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2')}
+:root{
+  --paper:#F7F3EA;--paper-alt:#EEE7DA;--navy:#17233B;--navy-deep:#101827;
+  --muted:#526071;--gold-text:#80601F;--gold-accent:#D5B56B;--on-dark-muted:#AEB8C8;--rule:#D7CDBB;
+  --font-editorial:'Yearbook Serif',Georgia,serif;--font-ui:'Yearbook Sans',Arial,sans-serif;
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;--space-8:2rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;--space-32:8rem;
+  --ease-editorial:cubic-bezier(.2,.7,.2,1);--page-width:1280px;--page-gutter:clamp(20px,4.45vw,64px);
+}
+/* Stage 3B tokens are scoped to the opening; later sections retain their design. */
+.nav,.mobile-menu,.hero{font-family:var(--font-ui);color:var(--navy)}
+.skip-link{position:fixed;top:8px;left:20px;z-index:3000;padding:12px 18px;background:var(--navy);color:var(--paper);transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.nav :focus-visible,.hero :focus-visible{outline:2px solid var(--navy);outline-offset:5px}
+.mobile-menu :focus-visible{outline:2px solid var(--gold-accent);outline-offset:4px}

@@ -1,0 +1,17 @@
+﻿/* Only transferred hosts: legacy sections keep their existing styles. */
+#nav.g2-host{position:static;height:0;padding:0;border:0;background:none;transform:none;backdrop-filter:none}
+#hero.g2-host,#about.g2-host{display:block;margin:0;padding:0;min-height:0;max-width:none;width:100%;overflow:visible;scroll-margin-top:20px}
+#hero.g2-host::before,#hero.g2-host::after,#about.g2-host::before,#about.g2-host::after{content:none}
+.g2-host button,.g2-host a{-webkit-tap-highlight-color:transparent}
+.g2-host figure{margin-left:0;margin-right:0}
+
+/* G2.1: full-bleed hosts, without masking document overflow. */
+html.g21-openings,html.g21-openings body{overflow-x:visible}
+#hamasah.g2-host{display:block;position:relative;z-index:1;width:100%;max-width:none;padding:0;margin:-36px 0 0;overflow:visible;background:none;scroll-margin-top:20px}
+#hamasah.g2-host::before,#hamasah.g2-host::after{content:none}
+#about.g2-host{position:relative;z-index:2;margin-top:-28px}
+@media(prefers-reduced-motion:reduce){#hamasah.g2-host,#about.g2-host{margin-top:0}}
+html.g21-openings::-webkit-scrollbar-track{background:#091426}
+html.g21-openings::-webkit-scrollbar-thumb{background:#716c55;border:2px solid #091426;border-radius:8px}
+html.g21-openings::-webkit-scrollbar-thumb:hover{background:#bfa25e}
+html.g21-openings{scrollbar-color:#716c55 #091426}

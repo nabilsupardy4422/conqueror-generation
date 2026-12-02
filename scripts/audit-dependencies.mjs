@@ -1,0 +1,10 @@
+import { build } from 'vite';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve, relative } from 'node:path';
+const root=resolve('.').replaceAll('\\','/');
+const local=id=>id.startsWith(root+'/')&&!id.includes('/node_modules/');
+let graph=[];
+await build({logLevel:'error',build:{write:false},plugins:[{name:'g7-local-dependency-audit',generateBundle(){graph=[...this.getModuleIds()].filter(local).sort().map(id=>{const info=this.getModuleInfo(id);return {file:relative(root,id).replaceAll('\\','/'),imports:[...(info?.importedIds??[]),...(info?.dynamicallyImportedIds??[])].filter(local).map(x=>relative(root,x).replaceAll('\\','/'))};});}}]});
+await mkdir('test-results',{recursive:true});
+await writeFile('test-results/g7-dependencies.json',JSON.stringify({entries:['index.html','glass-lab.html'],note:'Vite resolved runtime graph. Type-only imports, public files, scripts, tests and documentation require separate review.',modules:graph},null,2)+'\n');
+console.log('Resolved local graph:',graph.length,'modules; test-results/g7-dependencies.json');

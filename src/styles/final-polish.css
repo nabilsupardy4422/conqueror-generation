@@ -1,0 +1,14 @@
+/* G6: keep the existing control out of reading columns and device safe areas. */
+#backToTop{right:max(6px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));width:44px;height:44px}
+#backToTop:focus-visible{outline:2px solid #f2cb70;outline-offset:3px}
+@media(max-width:1200px){
+ #backToTop{position:relative;inset:auto;margin:0;width:100%;height:auto;min-height:64px;padding:18px 24px calc(18px + env(safe-area-inset-bottom));gap:12px;border-radius:0;opacity:1;visibility:visible;transform:none;background:#10213a;border:0;box-shadow:none}
+ #backToTop::after{content:"Kembali ke atas";font:500 12px/1.6 var(--font-ui);color:#f2cb70}
+}
+/* A restrained frame, not an attempted restyling of Google's cross-origin map. */
+[data-location-section]>div{border-radius:14px 14px 4px 4px;border-top-color:#f2cb7055;background:linear-gradient(125deg,#f6f1e710,transparent 55%);box-shadow:0 18px 40px #0002}
+[data-map-state]{border-radius:6px 6px 0 0}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}}
+
+
+@media(max-width:700px){[data-scroll-nav]{top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}#mobileMenu{max-height:calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}

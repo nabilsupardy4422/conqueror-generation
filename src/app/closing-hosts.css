@@ -1,0 +1,11 @@
+#faq.g5-host,#contact.g5-host,footer.g5-host{display:block;width:100%;max-width:none;padding:0!important;margin:0;min-height:0;overflow:visible;background:none;scroll-margin-top:20px}
+#faq.g5-host::before,#faq.g5-host::after,#contact.g5-host::before,#contact.g5-host::after,footer.g5-host::before,footer.g5-host::after{content:none}
+#faq.g5-host .faq__heading{margin:0;font:inherit}
+#faq.g5-host .faq__question{display:grid;grid-template-columns:28px 1fr 22px;gap:20px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:0;background:none;color:#f6f1e7;padding:28px 24px;font:400 24px/1.4 var(--font-editorial);min-height:80px;cursor:pointer}
+#faq.g5-host .faq__answer{max-height:none;overflow:hidden;padding:0;margin:0;color:#d1d8e3;font:400 15px/1.9 var(--font-ui);transition:none}
+#faq.g5-host .faq__answer[hidden]{display:none}
+#faq.g5-host .faq__answer p{padding:0;margin:0;font:inherit;color:inherit}
+@media(max-width:600px){#faq.g5-host .faq__question{font-size:21px;gap:12px;padding:22px 14px;grid-template-columns:20px 1fr 16px}}
+#faq.g5-host .faq__question>span:first-child{font:400 12px/1.5 var(--font-ui);color:#f2cb70}
+#faq.g5-host .faq__answer:not([hidden]){animation:none}
+#faq.g5-host .faq__item{border-color:#ffffff22}
