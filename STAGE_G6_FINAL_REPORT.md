@@ -192,3 +192,30 @@ folder test-results yang diabaikan Git seperti tahap sebelumnya.
 - [ ] Persetujuan pengguna sebelum deployment.
 
 Berhenti setelah G6. Tidak ada deployment, perubahan DNS, atau pengiriman pesan.
+
+## Verifikasi ulang — 2 Desember 2026
+
+Brief G6 diterima kembali setelah implementasi selesai. Pemeriksaan awal menemukan
+branch `feature/glass-edition` tetap pada `49a499f` dan working tree bersih.
+Tidak ada perubahan aplikasi sejak audit 25 November, sehingga desain dan kode
+G1–G6 dipertahankan tanpa mengulang implementasi.
+
+Pada pemeriksaan ulang ini, production build (termasuk typecheck), invariants dan
+`test:g6:a11y` kembali lulus. Screenshot full-page 390/1440px diperbarui dan ditinjau
+hingga footer; tidak ditemukan masalah visual baru yang memerlukan perubahan.
+Nama kontrol, target ARIA, ID unik dan enam sampel kontras kembali lulus dengan
+rasio yang sama. Lighthouse tetap tidak tersedia sebagai CLI/dependency lokal.
+
+Angka LCP/CLS pada tabel di atas berasal dari pengukuran 25 November 2026,
+bukan pengukuran baru 2 Desember. Maps live tidak diuji ulang pada pemeriksaan
+ini; screenshot Maps dan verifikasi pin yang dicatat di atas tetap bukti audit
+sebelumnya. Email, Safari/perangkat fisik, screen reader dan validasi hosting
+masih memiliki batas/status yang sama.
+
+Perubahan tracked pada pemeriksaan ulang hanya catatan ini. Screenshot berada
+di test-results (gitignored). Tidak ada deployment.
+
+Regresi `npm run test:browser -- --production` juga lulus pada 320, 390, 768,
+1024 dan 1440px: directory, timeline, gallery/lightbox keyboard/touch, navigasi,
+fallback gambar, no-JS, startup error, reduced motion dan tanpa exception tak
+terduga. Tidak diperlukan perbaikan aplikasi tambahan pada verifikasi ulang ini.
